@@ -1,4 +1,6 @@
-using Praktikum.Services.Models;
+
+using Praktikum.Services.Periods.Dtos;
+using Praktikum.Services.Positions.Dtos;
 
 namespace Praktikum.Web.ViewModels.Positions;
 
@@ -9,7 +11,7 @@ public class PositionIndexViewModel
 
     public string? Search { get; set; }
 
-    public IReadOnlyList<PeriodOption> Periods { get; set; } = Array.Empty<PeriodOption>();
+    public IReadOnlyList<PeriodOptionDto> Periods { get; set; } = Array.Empty<PeriodOptionDto>();
 
-    public IReadOnlyList<PositionListItem> Positions { get; set; } = Array.Empty<PositionListItem>();
+    public IReadOnlyList<PositionListItemDto> Positions { get; set; } = Array.Empty<PositionListItemDto>();
 }

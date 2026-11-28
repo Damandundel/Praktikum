@@ -1,5 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
-using Praktikum.Services;
+using Praktikum.Services.Positions;
 using Praktikum.Web.ViewModels.Positions;
 
 namespace Praktikum.Web.Controllers;

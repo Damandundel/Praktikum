@@ -3,6 +3,7 @@ using Microsoft.Extensions.Time.Testing;
 using Praktikum.Data;
 using Praktikum.Data.Models;
 using Praktikum.Data.Repositories;
+using Praktikum.Services.Positions;
 
 namespace Praktikum.Services.Tests;
 

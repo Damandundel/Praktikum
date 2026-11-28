@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Praktikum.Common;
-using Praktikum.Services.Models;
+using Praktikum.Services.Positions.Dtos;
 
 namespace Praktikum.Services.Tests;
 
@@ -73,7 +73,7 @@ public class PositionServiceTests
 
         await ResultAssert.FailsAsync(db.CreatePositionService().CreateAsync(
             organization.Id,
-            new PositionInput { Title = "Тест", Description = "Описание", Capacity = 1, InternshipPeriodId = period.Id }));
+            new PositionInputDto { Title = "Тест", Description = "Описание", Capacity = 1, InternshipPeriodId = period.Id }));
     }
 
     [Fact]
@@ -85,7 +85,7 @@ public class PositionServiceTests
 
         var id = await ResultAssert.SucceedsAsync(db.CreatePositionService().CreateAsync(
             organization.Id,
-            new PositionInput { Title = "  Тест  ", Description = " Описание ", Capacity = 2, InternshipPeriodId = period.Id }));
+            new PositionInputDto { Title = "  Тест  ", Description = " Описание ", Capacity = 2, InternshipPeriodId = period.Id }));
 
         var position = await db.Context.InternshipPositions.SingleAsync(p => p.Id == id);
         Assert.Equal("Тест", position.Title);
@@ -105,7 +105,7 @@ public class PositionServiceTests
         await ResultAssert.FailsAsync(db.CreatePositionService().UpdateAsync(
             intruder.Id,
             position.Id,
-            new PositionInput { Title = "Хакнато", Description = "Описание", Capacity = 1, InternshipPeriodId = period.Id }));
+            new PositionInputDto { Title = "Хакнато", Description = "Описание", Capacity = 1, InternshipPeriodId = period.Id }));
     }
 
     [Fact]

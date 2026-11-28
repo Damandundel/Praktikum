@@ -12,7 +12,7 @@ using Praktikum.Data;
 using Praktikum.Data.Models;
 using Praktikum.Data.Repositories;
 using Praktikum.Data.Seeding;
-using Praktikum.Services;
+using Praktikum.Services.Positions;
 using Praktikum.Web.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);

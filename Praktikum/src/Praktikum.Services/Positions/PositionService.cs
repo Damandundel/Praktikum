@@ -4,9 +4,10 @@ using Praktikum.Common;
 using Praktikum.Data.Models;
 using Praktikum.Data.Models.Enums;
 using Praktikum.Data.Repositories;
-using Praktikum.Services.Models;
+using Praktikum.Services.Periods.Dtos;
+using Praktikum.Services.Positions.Dtos;
 
-namespace Praktikum.Services;
+namespace Praktikum.Services.Positions;
 
 public class PositionService : IPositionService
 {
@@ -24,7 +25,7 @@ public class PositionService : IPositionService
     private DateOnly Today => DateOnly.FromDateTime(_timeProvider.GetUtcNow().UtcDateTime);
 
     /// <summary>Проекция към списъчен модел; изпълнява се в SQL, без да се зареждат цели entities.</summary>
-    private static readonly Expression<Func<InternshipPosition, PositionListItem>> ToListItem = p => new PositionListItem
+    private static readonly Expression<Func<InternshipPosition, PositionListItemDto>> ToListItem = p => new PositionListItemDto
     {
         Id = p.Id,
         Title = p.Title,
@@ -37,7 +38,7 @@ public class PositionService : IPositionService
         IsOpen = p.IsOpen,
     };
 
-    public async Task<IReadOnlyList<PositionListItem>> GetOpenAsync(int? periodId, string? search)
+    public async Task<IReadOnlyList<PositionListItemDto>> GetOpenAsync(int? periodId, string? search)
     {
         var today = Today;
 
@@ -66,13 +67,13 @@ public class PositionService : IPositionService
             .ToListAsync();
     }
 
-    public async Task<PositionDetails?> GetDetailsAsync(int id)
+    public async Task<PositionDetailsDto?> GetDetailsAsync(int id)
     {
         var row = await _unitOfWork.Repository<InternshipPosition>().AllAsNoTracking()
             .Where(p => p.Id == id)
             .Select(p => new
             {
-                Item = new PositionListItem
+                Item = new PositionListItemDto
                 {
                     Id = p.Id,
                     Title = p.Title,
@@ -98,7 +99,7 @@ public class PositionService : IPositionService
             return null;
         }
 
-        return new PositionDetails
+        return new PositionDetailsDto
         {
             Id = row.Item.Id,
             Title = row.Item.Title,
@@ -118,7 +119,7 @@ public class PositionService : IPositionService
         };
     }
 
-    public async Task<IReadOnlyList<PositionListItem>> GetByOrganizationAsync(int organizationId)
+    public async Task<IReadOnlyList<PositionListItemDto>> GetByOrganizationAsync(int organizationId)
     {
         return await _unitOfWork.Repository<InternshipPosition>().AllAsNoTracking()
             .Where(p => p.OrganizationId == organizationId)
@@ -127,20 +128,20 @@ public class PositionService : IPositionService
             .ToListAsync();
     }
 
-    public async Task<IReadOnlyList<PeriodOption>> GetActivePeriodsAsync()
+    public async Task<IReadOnlyList<PeriodOptionDto>> GetActivePeriodsAsync()
     {
         return await _unitOfWork.Repository<InternshipPeriod>().AllAsNoTracking()
             .Where(p => p.IsActive)
             .OrderBy(p => p.StartDate)
-            .Select(p => new PeriodOption { Id = p.Id, Name = p.Name })
+            .Select(p => new PeriodOptionDto { Id = p.Id, Name = p.Name })
             .ToListAsync();
     }
 
-    public async Task<PositionInput?> GetInputAsync(int organizationId, int id)
+    public async Task<PositionInputDto?> GetInputAsync(int organizationId, int id)
     {
         return await _unitOfWork.Repository<InternshipPosition>().AllAsNoTracking()
             .Where(p => p.Id == id && p.OrganizationId == organizationId)
-            .Select(p => new PositionInput
+            .Select(p => new PositionInputDto
             {
                 Title = p.Title,
                 Description = p.Description,
@@ -150,7 +151,7 @@ public class PositionService : IPositionService
             .FirstOrDefaultAsync();
     }
 
-    public async Task<Result<int>> CreateAsync(int organizationId, PositionInput input)
+    public async Task<Result<int>> CreateAsync(int organizationId, PositionInputDto input)
     {
         var periodCheck = await EnsurePeriodIsActiveAsync(input.InternshipPeriodId);
         if (periodCheck.Failed)
@@ -173,7 +174,7 @@ public class PositionService : IPositionService
         return position.Id;
     }
 
-    public async Task<Result> UpdateAsync(int organizationId, int id, PositionInput input)
+    public async Task<Result> UpdateAsync(int organizationId, int id, PositionInputDto input)
     {
         var found = await GetOwnedPositionAsync(organizationId, id);
         if (found.Failed)

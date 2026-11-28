@@ -1,26 +1,27 @@
 using Praktikum.Common;
-using Praktikum.Services.Models;
+using Praktikum.Services.Periods.Dtos;
+using Praktikum.Services.Positions.Dtos;
 
-namespace Praktikum.Services;
+namespace Praktikum.Services.Positions;
 
 /// <summary>Стажантски позиции: разглеждане от учениците и управление от работодателите.</summary>
 public interface IPositionService
 {
     /// <summary>Позиции, за които в момента може да се кандидатства (по период и/или ключова дума).</summary>
-    Task<IReadOnlyList<PositionListItem>> GetOpenAsync(int? periodId, string? search);
+    Task<IReadOnlyList<PositionListItemDto>> GetOpenAsync(int? periodId, string? search);
 
-    Task<PositionDetails?> GetDetailsAsync(int id);
+    Task<PositionDetailsDto?> GetDetailsAsync(int id);
 
-    Task<IReadOnlyList<PositionListItem>> GetByOrganizationAsync(int organizationId);
+    Task<IReadOnlyList<PositionListItemDto>> GetByOrganizationAsync(int organizationId);
 
-    Task<IReadOnlyList<PeriodOption>> GetActivePeriodsAsync();
+    Task<IReadOnlyList<PeriodOptionDto>> GetActivePeriodsAsync();
 
     /// <summary>Данни за формата за редакция. Връща null, ако позицията не е на тази организация.</summary>
-    Task<PositionInput?> GetInputAsync(int organizationId, int id);
+    Task<PositionInputDto?> GetInputAsync(int organizationId, int id);
 
-    Task<Result<int>> CreateAsync(int organizationId, PositionInput input);
+    Task<Result<int>> CreateAsync(int organizationId, PositionInputDto input);
 
-    Task<Result> UpdateAsync(int organizationId, int id, PositionInput input);
+    Task<Result> UpdateAsync(int organizationId, int id, PositionInputDto input);
 
     Task<Result> SetOpenAsync(int organizationId, int id, bool isOpen);
 
