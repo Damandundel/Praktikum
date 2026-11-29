@@ -32,6 +32,9 @@ $(function () {
         }
     });
 
+    initEffects();
+    initAccessibility();
+
     // Бутоните за демо акаунти попълват формата за вход (парола и имейл са публични демо данни).
     $('.demo-fill').on('click', function () {
         $('#Email').val($(this).data('email'));
@@ -57,6 +60,115 @@ $(function () {
 
     initChat();
 });
+
+// ------------------------------------------------------- визуални ефекти
+// Всички ефекти се пропускат, ако потребителят е поискал намалено движение.
+function prefersReducedMotion() {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        || document.documentElement.getAttribute('data-motion') === 'reduce';
+}
+
+function initEffects() {
+    var header = document.querySelector('.site-header');
+    var bar = document.querySelector('.scroll-progress');
+
+    function onScroll() {
+        var doc = document.documentElement;
+        var max = doc.scrollHeight - doc.clientHeight;
+        if (bar) {
+            bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(window.scrollY / max, 1) : 0) + ')';
+        }
+        if (header) {
+            header.classList.toggle('is-scrolled', window.scrollY > 4);
+        }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Вълна при натискане на бутон.
+    $(document).on('pointerdown', '.btn', function (event) {
+        if (prefersReducedMotion()) {
+            return;
+        }
+        var rect = this.getBoundingClientRect();
+        var $wave = $('<span class="ripple" aria-hidden="true"></span>').css({
+            left: event.clientX - rect.left,
+            top: event.clientY - rect.top
+        });
+        $(this).append($wave);
+        setTimeout(function () { $wave.remove(); }, 650);
+    });
+
+    // Числата в статистиките се "качват" до стойността си.
+    document.querySelectorAll('.stat-value').forEach(function (el) {
+        var text = el.textContent.trim();
+        if (!/^\d+$/.test(text) || prefersReducedMotion()) {
+            return;
+        }
+        var target = parseInt(text, 10);
+        var start = null;
+        function step(ts) {
+            start = start || ts;
+            var progress = Math.min((ts - start) / 900, 1);
+            el.textContent = Math.round(target * (1 - Math.pow(1 - progress, 3)));
+            if (progress < 1) {
+                requestAnimationFrame(step);
+            }
+        }
+        el.textContent = '0';
+        requestAnimationFrame(step);
+    });
+}
+
+// -------------------------------------------------------------- достъпност
+// Размер на текста, висок контраст, тъмна тема и без анимации; запомнят се в localStorage.
+function initAccessibility() {
+    var key = 'praktikum-a11y';
+    var root = document.documentElement;
+
+    function load() {
+        try { return JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) { return {}; }
+    }
+
+    function save(settings) {
+        try { localStorage.setItem(key, JSON.stringify(settings)); } catch (e) { /* без хранилище настройките важат само за страницата */ }
+    }
+
+    function apply(settings) {
+        ['text', 'contrast', 'theme', 'motion'].forEach(function (name) {
+            if (settings[name]) {
+                root.setAttribute('data-' + name, settings[name]);
+            } else {
+                root.removeAttribute('data-' + name);
+            }
+        });
+
+        $('[data-a11y]').each(function () {
+            var $button = $(this);
+            var name = $button.data('a11y');
+            var pressed = name === 'text'
+                ? (settings.text || '') === ($button.data('value') || '')
+                : settings[name] === $button.data('toggle');
+            $button.attr('aria-pressed', pressed ? 'true' : 'false');
+        });
+    }
+
+    var settings = load();
+    apply(settings);
+
+    $(document).on('click', '[data-a11y]', function () {
+        var $button = $(this);
+        var name = $button.data('a11y');
+        if (name === 'text') {
+            settings.text = $button.data('value') || '';
+        } else {
+            settings[name] = settings[name] === $button.data('toggle') ? '' : $button.data('toggle');
+        }
+        save(settings);
+        apply(settings);
+    });
+}
 
 // Потвърждение преди необратими действия: <form data-confirm="Текст на въпроса">.
 $(document).on('submit', 'form[data-confirm]', function (event) {
