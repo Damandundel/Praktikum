@@ -1,38 +1,102 @@
 ﻿@using System.Security.Claims
 @{
     var isAuthenticated = User.Identity?.IsAuthenticated == true;
-    var displayName = isAuthenticated ? (User.FindFirstValue(ClaimTypes.GivenName) ?? User.Identity!.Name ?? string.Empty) : string.Empty;
-    var initials = displayName.Length > 0 ? displayName[..1].ToUpperInvariant() : "?";
+    var controller = (ViewContext.RouteData.Values["controller"]?.ToString() ?? string.Empty).ToLowerInvariant();
+    var displayName = string.Empty;
+    var fullName = string.Empty;
+    var initials = "?";
+
+    if (isAuthenticated)
+    {
+        displayName = User.FindFirstValue(ClaimTypes.GivenName) ?? User.Identity!.Name ?? string.Empty;
+        fullName = (displayName + " " + (User.FindFirstValue(ClaimTypes.Surname) ?? string.Empty)).Trim();
+        initials = displayName.Length > 0 ? displayName[..1].ToUpperInvariant() : "?";
+    }
+
+    bool IsIn(params string[] names) => names.Contains(controller);
+
+    var isStudent = User.IsInRole(GlobalConstants.Roles.Student);
+    var isMentor = User.IsInRole(GlobalConstants.Roles.Mentor);
+    var isEmployer = User.IsInRole(GlobalConstants.Roles.Employer);
+    var isManager = User.IsInRole(GlobalConstants.Roles.Coordinator) || User.IsInRole(GlobalConstants.Roles.Administrator);
+
+    var roleLabel = isStudent ? "Ученик"
+        : isMentor ? "Наставник"
+        : isEmployer ? "Работодател"
+        : User.IsInRole(GlobalConstants.Roles.Administrator) ? "Администратор"
+        : isManager ? "Координатор"
+        : string.Empty;
+
 }
 <!DOCTYPE html>
 <html lang="bg">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Praktikum - платформа за ученически стажове: профили, позиции, задания, оценяване и чат." />
     <title>@ViewData["Title"] - Praktikum</title>
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <script>
+        // Запазените настройки за достъпност се прилагат преди изчертаването, за да няма примигване.
+        (function () {
+            try {
+                var s = JSON.parse(localStorage.getItem('praktikum-a11y') || '{}');
+                var r = document.documentElement;
+                if (s.text) { r.setAttribute('data-text', s.text); }
+                if (s.contrast) { r.setAttribute('data-contrast', s.contrast); }
+                if (s.theme) { r.setAttribute('data-theme', s.theme); }
+                if (s.motion) { r.setAttribute('data-motion', s.motion); }
+            } catch (e) { }
+        })();
+    </script>
 </head>
 <body>
     <a class="skip-link" href="#main">Към съдържанието</a>
-    <header class="site-header">
-        <div class="container header-inner">
-            <a class="brand" asp-controller="Home" asp-action="Index"><span class="brand-mark" aria-hidden="true">P</span>Praktikum</a>
+    <div class="scroll-progress" aria-hidden="true"></div>
 
-            <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Меню">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <symbol id="i-home" viewBox="0 0 24 24"><path d="M12 3 2.5 11.2l1.3 1.5L5 11.7V21h5.5v-6h3v6H19v-9.3l1.2 1 1.3-1.5z"/></symbol>
+        <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M9 3a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3V5a2 2 0 0 0-2-2zm0 2h6v2H9zM4 13h16v6H4z"/></symbol>
+        <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 3h6a3 3 0 0 1 2 .8A3 3 0 0 1 14 3h6v15h-6a2 2 0 0 0-2 2 2 2 0 0 0-2-2H4zm2 2v11h4a4 4 0 0 1 1 .13V6a1 1 0 0 0-1-1zm7 1v10.13A4 4 0 0 1 14 16h4V5h-4a1 1 0 0 0-1 1z"/></symbol>
+        <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V3h10v5h6v13zm2-2h2v-2H6zm0-4h2v-2H6zm0-4h2V9H6zm0-4h2V5H6zm4 12h2v-2h-2zm0-4h2v-2h-2zm0-4h2V9h-2zm0-4h2V5h-2zm6 12h2v-2h-2zm0-4h2v-2h-2zm0-4h2v-2h-2z"/></symbol>
+        <symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM9 13c-3.3 0-7 1.7-7 4.5V20h14v-2.5C16 14.7 12.3 13 9 13zm8 .2c-.3 0-.7 0-1 .1 1.3.9 2 2.2 2 3.7V20h4v-2.5c0-2.1-2.7-3.6-5-4.3z"/></symbol>
+        <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></symbol>
+        <symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 2a6 6 0 0 0-6 6v4.2L4 16v2h16v-2l-2-3.8V8a6 6 0 0 0-6-6zm-2.5 18a2.5 2.5 0 0 0 5 0z"/></symbol>
+        <symbol id="i-user" viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.4 0-8 2.2-8 5v3h16v-3c0-2.8-3.6-5-8-5z"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></symbol>
+        <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></symbol>
+    </svg>
+
+    <header class="site-header" role="banner">
+        <div class="container header-inner">
+            <a class="brand" asp-controller="Home" asp-action="Index" aria-label="Praktikum - начало"><span class="brand-mark" aria-hidden="true">P</span>Praktikum</a>
+
+            <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Отвори менюто">
                 <span></span><span></span><span></span>
             </button>
 
             <nav id="site-nav" class="site-nav" aria-label="Основна навигация">
                 @if (isAuthenticated)
                 {
-                    <a class="nav-link" asp-controller="Positions" asp-action="Index">Позиции</a>
-                    <span class="nav-spacer"></span>
+                    <a class="nav-link @(IsIn("home") ? "is-active" : "")" asp-controller="Home" asp-action="Index" aria-current="@(IsIn("home") ? "page" : null)">
+                        <svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span class="nav-label">Начало</span>
+                    </a>
+                    <a class="nav-link @(IsIn("positions") ? "is-active" : "")" asp-controller="Positions" asp-action="Index" aria-current="@(IsIn("positions") ? "page" : null)">
+                        <svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg><span class="nav-label">Позиции</span>
+                    </a>
 
                     <div class="nav-dropdown nav-dropdown-right">
                         <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true">
-                            <span class="avatar" aria-hidden="true">@initials</span>@displayName <span class="nav-caret"></span>
+                            <span class="avatar" aria-hidden="true">@initials</span><span class="nav-label">Аз <span class="nav-caret"></span></span>
                         </button>
                         <div class="dropdown-menu">
+                            <div class="menu-user">
+                                <span class="avatar avatar-md" aria-hidden="true">@initials</span>
+                                <div><strong>@fullName</strong><span>@roleLabel</span></div>
+                            </div>
+                            <div class="menu-separator"></div>
                             <form asp-controller="Account" asp-action="Logout" method="post">
                                 <button type="submit" class="is-danger">Изход</button>
                             </form>
@@ -42,14 +106,16 @@
                 else
                 {
                     <span class="nav-spacer"></span>
-                    <a class="nav-link" asp-controller="Account" asp-action="Login">Вход</a>
-                    <a class="btn btn-primary btn-small" asp-controller="Account" asp-action="Register">Регистрация</a>
+                    <a class="nav-link" asp-controller="Account" asp-action="Login">
+                        <svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><span class="nav-label">Вход</span>
+                    </a>
+                    <a class="btn btn-primary btn-small" asp-controller="Account" asp-action="Register" style="align-self:center">Регистрация</a>
                 }
             </nav>
         </div>
     </header>
 
-    <main id="main" class="container main-content">
+    <main id="main" class="container main-content" tabindex="-1">
         @if (TempData["Success"] is string successMessage)
         {
             <div class="alert alert-success" role="status">@successMessage</div>
@@ -62,10 +128,38 @@
         @RenderBody()
     </main>
 
-    <footer class="site-footer">
+    <footer class="site-footer" role="contentinfo">
+        <div class="container footer-grid">
+            <div>
+                <h2>Praktikum</h2>
+                <p>Платформа за ученически стажове: профил, кандидатстване, задания, оценка и предложение за интервю.</p>
+                <p>Дипломен проект на ЧПГДН „СофтУни Будител“.</p>
+            </div>
+            <div>
+                <h2>Връзки</h2>
+                <ul>
+                    <li><a asp-controller="Home" asp-action="Index">Начало</a></li>
+                    <li><a asp-controller="Positions" asp-action="Index">Стажантски позиции</a></li>
+                    <li><a asp-controller="Home" asp-action="Privacy">Поверителност</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 id="a11y-title">Достъпност</h2>
+                <p>Настройте как се показва сайтът. Изборът се запомня в този браузър.</p>
+                <div class="a11y-controls" role="group" aria-labelledby="a11y-title">
+                    <button type="button" data-a11y="text" data-value="" aria-pressed="true" aria-label="Нормален размер на текста">A</button>
+                    <button type="button" data-a11y="text" data-value="lg" aria-pressed="false" aria-label="По-голям текст">A+</button>
+                    <button type="button" data-a11y="text" data-value="xl" aria-pressed="false" aria-label="Най-голям текст">A++</button>
+                    <button type="button" data-a11y="contrast" data-toggle="high" aria-pressed="false">Висок контраст</button>
+                    <button type="button" data-a11y="theme" data-toggle="light" aria-pressed="false">Светла тема</button>
+                    <button type="button" data-a11y="theme" data-toggle="dark" aria-pressed="false">Тъмна тема</button>
+                    <button type="button" data-a11y="motion" data-toggle="reduce" aria-pressed="false">Без анимации</button>
+                </div>
+            </div>
+        </div>
         <div class="container footer-inner">
-            <span>&copy; 2026 Praktikum - дипломен проект, ЧПГДН „СофтУни Будител“</span>
-            <a asp-controller="Home" asp-action="Privacy">Поверителност</a>
+            <span>&copy; 2026 Praktikum - дипломен проект</span>
+            <span>Всички данни в демо версията са измислени.</span>
         </div>
     </footer>
 
