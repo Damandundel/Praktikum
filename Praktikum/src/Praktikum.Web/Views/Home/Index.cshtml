@@ -1,44 +1,154 @@
+﻿@using System.Security.Claims
 @{
-    ViewData["Title"] = "Начало";
+    var isAuthenticated = User.Identity?.IsAuthenticated == true;
+    ViewData["Title"] = isAuthenticated ? "Начало" : "Стажове, задания и кариера на едно място";
 }
 
-<section class="hero">
-    <h1>Praktikum</h1>
-    <p>
-        Система за управление на ученически стажове: профили като в LinkedIn, задания като в Classroom
-        и директен чат с работодатели и наставници - от кандидатстването до предложението за работа.
-    </p>
-
-    @if (User.Identity?.IsAuthenticated != true)
-    {
+@if (!isAuthenticated)
+{
+    <section class="hero" aria-labelledby="hero-title">
+        <h1 id="hero-title">Praktikum</h1>
+        <p>
+            Система за управление на ученически стажове: създай профил като в LinkedIn, кандидатствай за позиция,
+            работи по задания като в Classroom и получи шанс за интервю.
+        </p>
         <div class="hero-actions">
-            <a class="btn btn-primary" asp-controller="Account" asp-action="Login">Вход</a>
-            <a class="btn btn-outline" asp-controller="Account" asp-action="Register">Регистрация на ученик</a>
+            <a class="btn btn-primary" asp-controller="Account" asp-action="Register">Създай профил</a>
+            <a class="btn btn-outline" asp-controller="Account" asp-action="Login">Вход</a>
         </div>
-    }
-    else
-    {
-        <div class="hero-actions">
-            <a class="btn btn-primary" asp-controller="Positions" asp-action="Index">Разгледай позиции</a>
+        <div class="hero-chips" aria-hidden="true">
+            <span>Профил и CV</span>
+            <span>Стажове</span>
+            <span>Задания</span>
+            <span>Интервю</span>
         </div>
-    }
-</section>
+    </section>
 
-<section class="feature-grid" aria-label="Планирани възможности">
-    <article class="card feature-card">
-        <h3>Профил и CV</h3>
-        <p>Образование, предишни стажове, работа и постижения, и връзки с други потребители.</p>
-    </article>
-    <article class="card feature-card">
-        <h3>Позиции и кандидатстване</h3>
-        <p>Позиции по организации и периоди, кандидатстване с мотивационно писмо.</p>
-    </article>
-    <article class="card feature-card">
-        <h3>Задания и оценка</h3>
-        <p>Задания със срок, предаване на работа, оценка и предложение за работа.</p>
-    </article>
-    <article class="card feature-card">
-        <h3>Чат и известия</h3>
-        <p>Разговор между два акаунта и известия в системата.</p>
-    </article>
-</section>
+    <section aria-labelledby="how-title">
+        <div class="section-head">
+            <h2 id="how-title">Как работи</h2>
+            <p>Четири стъпки от профила до интервюто.</p>
+        </div>
+        <ol class="steps">
+            <li>
+                <h3>Създай профил</h3>
+                <p>Добави училище, образование, предишни стажове и постижения. Свържи се с други ученици и фирми.</p>
+            </li>
+            <li>
+                <h3>Кандидатствай</h3>
+                <p>Разгледай позициите, попитай фирмата в чата и изпрати кандидатура с мотивационно писмо.</p>
+            </li>
+            <li>
+                <h3>Стажувай</h3>
+                <p>Получаваш наставник, уроци и задания със срокове. Предаването в срок носи пълните точки.</p>
+            </li>
+            <li>
+                <h3>Получи оценка</h3>
+                <p>Наставникът те оценява, а фирмата решава дали да те покани на интервю.</p>
+            </li>
+        </ol>
+    </section>
+
+    <section aria-labelledby="who-title">
+        <div class="section-head">
+            <h2 id="who-title">За кого е Praktikum</h2>
+            <p>Всяка роля вижда само това, което ѝ трябва.</p>
+        </div>
+        <div class="feature-grid">
+            <article class="card feature-card">
+                <div class="feature-icon" aria-hidden="true">&#127891;</div>
+                <h3>Ученици</h3>
+                <p>Намираш практика, водиш дневник, предаваш задания и виждаш оценките си на едно място.</p>
+            </article>
+            <article class="card feature-card">
+                <div class="feature-icon" aria-hidden="true">&#127970;</div>
+                <h3>Фирми</h3>
+                <p>Публикувате позиции, избирате стажанти, назначавате наставник и каните най-добрите на интервю.</p>
+            </article>
+            <article class="card feature-card">
+                <div class="feature-icon" aria-hidden="true">&#128104;&#8205;&#127979;</div>
+                <h3>Наставници</h3>
+                <p>Давате уроци и задания, потвърждавате дневника и оценявате работата с ясни критерии.</p>
+            </article>
+            <article class="card feature-card">
+                <div class="feature-icon" aria-hidden="true">&#128214;</div>
+                <h3>Училища</h3>
+                <p>Учителят следи работата на учениците си и гарантира, че стажът е полезен и безопасен.</p>
+            </article>
+            <article class="card feature-card">
+                <div class="feature-icon" aria-hidden="true">&#128172;</div>
+                <h3>Чат</h3>
+                <p>Лични разговори между ученик и фирма още преди стажа. Всеки разговор може да бъде докладван.</p>
+            </article>
+            <article class="card feature-card">
+                <div class="feature-icon" aria-hidden="true">&#128274;</div>
+                <h3>Безопасност</h3>
+                <p>Паролите са защитени, а файловете и разговорите са достъпни само за участниците в тях.</p>
+            </article>
+        </div>
+    </section>
+}
+else
+{
+    var first = User.FindFirstValue(ClaimTypes.GivenName) ?? User.Identity!.Name ?? string.Empty;
+    var last = User.FindFirstValue(ClaimTypes.Surname) ?? string.Empty;
+    var initial = first.Length > 0 ? first[..1].ToUpperInvariant() : "?";
+    var isStudent = User.IsInRole(GlobalConstants.Roles.Student);
+    var isMentor = User.IsInRole(GlobalConstants.Roles.Mentor);
+    var isEmployer = User.IsInRole(GlobalConstants.Roles.Employer);
+    var isAdmin = User.IsInRole(GlobalConstants.Roles.Administrator);
+    var isCoordinator = User.IsInRole(GlobalConstants.Roles.Coordinator);
+    var role = isStudent ? "Ученик" : isMentor ? "Наставник" : isEmployer ? "Работодател" : isAdmin ? "Администратор" : isCoordinator ? "Координатор" : "Потребител";
+
+    <div class="dash">
+        <aside class="dash-side" aria-label="Профил">
+            <section class="card profile-card">
+                <div class="profile-card-cover" aria-hidden="true"></div>
+                <div class="profile-card-body">
+                    <span class="avatar avatar-md" aria-hidden="true">@initial</span>
+                    <h2>@first @last</h2>
+                    <span class="role">@role</span>
+                </div>
+            </section>
+        </aside>
+
+        <section class="dash-main" aria-labelledby="greet-title">
+            <div class="card greeting">
+                <div>
+                    <h1 id="greet-title">Здравей, @first <span class="wave" aria-hidden="true">&#128075;</span></h1>
+                    <p>Ето какво можеш да правиш в Praktikum като <strong>@role.ToLowerInvariant()</strong>.</p>
+                </div>
+            </div>
+
+            <h2 class="visually-hidden">Бързи действия</h2>
+            <div class="action-grid">
+                <a class="card card-hover action-card" asp-controller="Positions" asp-action="Index">
+                    <span class="action-icon" aria-hidden="true"><svg class="icon"><use href="#i-briefcase"/></svg></span>
+                    <span><h3>Разгледай позициите</h3><p>Отворените стажантски позиции с търсене и филтър по период.</p></span>
+                </a>
+                <div class="card action-card">
+                    <span class="action-icon" aria-hidden="true"><svg class="icon"><use href="#i-spark"/></svg></span>
+                    <span><h3>Следва</h3><p>Кандидатстване, дневник, задания, оценяване и чат се добавят в следващите етапи.</p></span>
+                </div>
+            </div>
+        </section>
+
+        <aside class="dash-side" aria-label="Полезно">
+            <section class="card tip-card is-accent">
+                <h2><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg> Добре е да знаеш</h2>
+                <ul>
+                    <li><strong>Срокове:</strong> работа, предадена след срока, получава с 20% по-малко точки.</li>
+                    <li><strong>Оценка:</strong> стажът се оценява по критерии, а фирмата решава за интервю.</li>
+                    <li><strong>Чат:</strong> разговорите са лични; можеш да докладваш неподходящо съобщение.</li>
+                </ul>
+            </section>
+            <section class="card tip-card">
+                <h2>Помощ</h2>
+                <ul>
+                    <li>Менюто горе съдържа най-важните страници; останалите са в падащите менюта.</li>
+                    <li>Размерът на текста и контрастът се сменят от „Достъпност“ в долната част на страницата.</li>
+                </ul>
+            </section>
+        </aside>
+    </div>
+}
