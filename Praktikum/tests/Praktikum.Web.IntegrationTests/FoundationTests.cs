@@ -24,6 +24,41 @@ public class FoundationTests : IClassFixture<PraktikumFactory>
         Assert.Contains("Система за управление на ученически стажове", response.Body);
     }
 
+    [Fact]
+    public async Task EveryPage_HasTheAccessibilityPanelAndSkipLink()
+    {
+        using var client = _factory.CreateAppClient();
+
+        var response = await client.GetAsync("/Account/Login");
+
+        Assert.Contains("href=\"#main\"", response.Body);
+        Assert.Contains("Достъпност", response.Body);
+        Assert.Contains("Висок контраст", response.Body);
+    }
+
+    [Fact]
+    public async Task SignedInHome_ShowsTheDashboardForTheRole()
+    {
+        using var client = await _factory.CreateAppClient().WithLoginAsync(DemoAccounts.StudentEmail);
+
+        var response = await client.GetAsync("/");
+
+        Assert.Equal(HttpStatusCode.OK, response.Status);
+        Assert.Contains("Здравей", response.Body);
+        Assert.Contains("ученик", response.Body);
+        Assert.Contains("Разгледай позициите", response.Body);
+    }
+
+    [Fact]
+    public async Task Navigation_MarksTheCurrentPage()
+    {
+        using var client = await _factory.CreateAppClient().WithLoginAsync(DemoAccounts.StudentEmail);
+
+        var response = await client.GetAsync("/Positions");
+
+        Assert.Contains("aria-current=\"page\"", response.Body);
+    }
+
     [Theory]
     [InlineData("/")]
     [InlineData("/Home/Privacy")]
