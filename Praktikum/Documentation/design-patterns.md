@@ -110,7 +110,7 @@
 # Оценяване по критерии
 
 ## Strategy – изчисляване на оценка
-**Къде:** `IGradeStrategy` и `LinearGradeStrategy` в `Praktikum.Services/Grading`; `EvaluationService` получава стратегията през конструктора, а `Program.cs` я регистрира.
+**Къде:** `IGradeStrategy` и `LinearGradeStrategy` в `Praktikum.Services/Evaluations/Grading`; `EvaluationService` получава стратегията през конструктора, а `Program.cs` я регистрира.
 **Какво прави:** превръща точките по критериите в оценка по българската скала 2–6 и я описва словесно.
 **Формула (линейна скала):** `оценка = 2 + 4 × (сума на точките / сума на максимумите)`, закръглена до 2 знака. Критерий с повече възможни точки тежи повече.
 
