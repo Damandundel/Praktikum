@@ -27,6 +27,8 @@
 | [design-patterns.md](design-patterns.md) | Обосновка на шаблоните Repository, Unit of Work и Dependency Injection |
 | [use-case-diagram.md](use-case-diagram.md) | Use case диаграма по роли и описание на случаите на употреба |
 | [wireframes.md](wireframes.md) | Скици на основните екрани (SVG в [diagrams/](diagrams/)) |
+| [struktura-na-proekta.md](struktura-na-proekta.md) | Структура на решението, видове класове (Entity, DTO, ViewModel), папка на функция и път на данните |
+| [vizia-i-plan.md](vizia-i-plan.md) | Визия: роли, процес, поверителност, нови таблици и план по етапи |
 | [proektirane-i-realizaciya.md](proektirane-i-realizaciya.md) | Втора глава: проектиране и реализация на основата (вход, роли, база, позиции, грешки, тестове) |
 
 Към Етап 2 принадлежи и кодът на основата в `Praktikum/src` и `Praktikum/tests`.
