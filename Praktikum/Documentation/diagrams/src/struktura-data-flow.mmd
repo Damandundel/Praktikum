@@ -1,0 +1,13 @@
+flowchart LR
+    subgraph Чете["Показване на списък"]
+        direction LR
+        DB1[("Таблица<br/>InternshipPositions")] -->|"Select"| S1["PositionService<br/>GetOpenAsync"]
+        S1 -->|"PositionListItemDto"| C1["PositionsController"]
+        C1 -->|"PositionIndexViewModel"| V1["Views/Positions/Index"]
+    end
+    subgraph Пише["Създаване на позиция"]
+        direction LR
+        V2["Views/EmployerPositions/Form"] -->|"PositionFormViewModel"| C2["EmployerPositionsController"]
+        C2 -->|"ToInput() → PositionInputDto"| S2["PositionService<br/>CreateAsync"]
+        S2 -->|"нов InternshipPosition"| DB2[("Таблица<br/>InternshipPositions")]
+    end

@@ -1,0 +1,18 @@
+flowchart TB
+    subgraph Web["Praktikum.Web (ASP.NET Core MVC)"]
+        C["Controllers и Views"]
+    end
+    subgraph Services["Praktikum.Services (бизнес логика)"]
+        S["Услуги и правила"]
+    end
+    subgraph Data["Praktikum.Data (достъп до данни)"]
+        R["Repository и Unit of Work"]
+        D["DbContext и миграции"]
+    end
+    M["Praktikum.Data.Models (Entities)"]
+    K["Praktikum.Common (константи)"]
+    DB[("SQL Server")]
+    C --> S --> R --> D --> DB
+    D --> M
+    S --> M
+    C --> K

@@ -29,19 +29,9 @@
 
 ## 4. Основен процес
 
-```mermaid
-flowchart LR
-    A["Работодателят публикува позиция"] --> B["Ученикът кандидатства"]
-    B --> C{"Координаторът разглежда"}
-    C -- "одобрена" --> D["Назначаване на наставник и график"]
-    C -- "отхвърлена" --> B
-    D --> E["Ученикът води дневник"]
-    E --> F{"Наставникът потвърждава"}
-    F -- "потвърден" --> G["Часовете се броят"]
-    F -- "отхвърлен с коментар" --> E
-    G --> H["Оценка по критерии"]
-    H --> I["Справка и експорт"]
-```
+![Основен процес на стажа](diagrams/koncepciya-process.svg)
+
+*Изходният код на диаграмата е в [diagrams/src/koncepciya-process.mmd](diagrams/src/koncepciya-process.mmd).*
 
 Правила по процеса:
 
@@ -92,26 +82,9 @@ flowchart LR
 
 ## 7. Архитектурна концепция
 
-```mermaid
-flowchart TB
-    subgraph Web["Praktikum.Web (ASP.NET Core MVC)"]
-        C["Controllers и Views"]
-    end
-    subgraph Services["Praktikum.Services (бизнес логика)"]
-        S["Услуги и правила"]
-    end
-    subgraph Data["Praktikum.Data (достъп до данни)"]
-        R["Repository и Unit of Work"]
-        D["DbContext и миграции"]
-    end
-    M["Praktikum.Data.Models (Entities)"]
-    K["Praktikum.Common (константи)"]
-    DB[("SQL Server")]
-    C --> S --> R --> D --> DB
-    D --> M
-    S --> M
-    C --> K
-```
+![Архитектура на приложението](diagrams/koncepciya-architecture.svg)
+
+*Изходният код на диаграмата е в [diagrams/src/koncepciya-architecture.mmd](diagrams/src/koncepciya-architecture.mmd).*
 
 - Потокът е `Controller → Service → Repository → DbContext`, а зависимостите се подават чрез Dependency Injection.
 - **Repository и Unit of Work** изолират бизнес логиката от Entity Framework Core и записват свързани промени заедно.

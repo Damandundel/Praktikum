@@ -43,21 +43,9 @@ Praktikum.sln
 
 ## 3. Пътят на данните: пример с позициите
 
-```mermaid
-flowchart LR
-    subgraph Чете["Показване на списък"]
-        direction LR
-        DB1[("Таблица<br/>InternshipPositions")] -->|"Select"| S1["PositionService<br/>GetOpenAsync"]
-        S1 -->|"PositionListItemDto"| C1["PositionsController"]
-        C1 -->|"PositionIndexViewModel"| V1["Views/Positions/Index"]
-    end
-    subgraph Пише["Създаване на позиция"]
-        direction LR
-        V2["Views/EmployerPositions/Form"] -->|"PositionFormViewModel"| C2["EmployerPositionsController"]
-        C2 -->|"ToInput() → PositionInputDto"| S2["PositionService<br/>CreateAsync"]
-        S2 -->|"нов InternshipPosition"| DB2[("Таблица<br/>InternshipPositions")]
-    end
-```
+![Път на данните през слоевете](diagrams/struktura-data-flow.svg)
+
+*Изходният код на диаграмата е в [diagrams/src/struktura-data-flow.mmd](diagrams/src/struktura-data-flow.mmd).*
 
 1. **Четене:** `PositionService.GetOpenAsync` взема данните с една заявка и ги проектира направо в `PositionListItemDto`. Контролерът ги слага в `PositionIndexViewModel`, а изгледът ги показва.
 2. **Запис:** формата попълва `PositionFormViewModel` (с валидациите). Контролерът го превръща с `ToInput()` в `PositionInputDto` и вика `CreateAsync`. Услугата проверява правилата и създава Entity.
@@ -83,28 +71,26 @@ Positions/
 - **Пространството от имена съвпада с папката:** `Praktikum.Services.Positions` и `Praktikum.Services.Positions.Dtos`.
 - Една папка е равна на една функция, а нова функция е нова папка.
 
-### Функции и DTO
+### Всички функции
 
-В Етап 2 е реализирана функцията `Positions`; останалите папки се добавят в Етап 3 (Етап 4 за справките) по същото правило.
-
-| Папка | Услуга | DTO | Етап |
-|-------|--------|-----|:----:|
-| `Positions` | `PositionService` | `PositionListItemDto`, `PositionDetailsDto`, `PositionInputDto` | 2 |
-| `Applications` | `ApplicationService` | `ApplicationListItemDto` | 3 |
-| `Placements` | `PlacementService` | `PlacementListItemDto`, `PlacementDetailsDto`, `ScheduleSlotItemDto`, `ScheduleSlotInputDto`, `MentorOptionDto`, `AssignPlacementInfoDto`, `AssignPlacementInputDto` | 3 |
-| `Diary` | `DiaryService` | `DiaryPageDto`, `DiaryEntryItemDto`, `DiaryEntryInputDto`, `DiarySummaryDto`, `DiaryPlacementProgressDto` | 3 |
-| `Evaluations` | `EvaluationService` | `EvaluationFormDto`, `EvaluationFormItemDto`, `EvaluationScoreInputDto`, `EvaluationResultDto`, `EvaluationResultItemDto`, `EvaluationListItemDto` (и `Grading/` със Strategy за оценка) | 3 |
-| `Criteria` | `CriterionService` | `CriterionItemDto`, `CriterionInputDto` | 3 |
-| `Assignments` | `AssignmentService` | `AssignmentListItemDto`, `AssignmentDetailsDto`, `SubmissionItemDto`, `CreateAssignmentInputDto`, `SubmitWorkInputDto`, `FileDownloadDto`, `MentorPlacementOptionDto` (и `IFileStorage`, `LatePolicy`) | 3 |
-| `Hiring` | `HiringService` | `CompletionInfoDto`, `CompletePlacementInputDto` | 3 |
-| `Messaging` | `MessagingService` | `ConversationItemDto`, `ConversationViewDto`, `MessageItemDto` | 3 |
-| `Network` | `NetworkService` | `PersonItemDto`, `NetworkOverviewDto` | 3 |
-| `Profiles` | `ProfileService` | `ProfileViewDto`, `ProfileInputDto`, `ProfileEntryItemDto`, `ProfileEntryInputDto`, `CompletedInternshipItemDto` | 3 |
-| `Notifications` | `NotificationService` | `NotificationItemDto` | 3 |
-| `Periods` | `PeriodService` | `PeriodItemDto`, `PeriodInputDto`, `PeriodOptionDto` | 2 (само `PeriodOptionDto`), останалото 3 |
-| `Organizations` | `OrganizationService` | `OrganizationItemDto`, `OrganizationInputDto`, `OrganizationOptionDto` | 3 |
-| `Reports` | `ReportService` | `ReportFilterDto`, `ReportFilterOptionsDto`, `ReportRowDto`, `ReportSummaryDto`, `PlacementReportDto` (и `ReportCsv` за експорт) | 4 |
-| `Shared` | – | общи помощници (`UserRoles`) | 3 |
+| Папка | Услуга | DTO |
+|-------|--------|-----|
+| `Positions` | `PositionService` | `PositionListItemDto`, `PositionDetailsDto`, `PositionInputDto` |
+| `Applications` | `ApplicationService` | `ApplicationListItemDto` |
+| `Placements` | `PlacementService` | `PlacementListItemDto`, `PlacementDetailsDto`, `ScheduleSlotItemDto`, `ScheduleSlotInputDto`, `MentorOptionDto`, `AssignPlacementInfoDto`, `AssignPlacementInputDto` |
+| `Diary` | `DiaryService` | `DiaryPageDto`, `DiaryEntryItemDto`, `DiaryEntryInputDto`, `DiarySummaryDto`, `DiaryPlacementProgressDto` |
+| `Evaluations` | `EvaluationService` | `EvaluationFormDto`, `EvaluationFormItemDto`, `EvaluationScoreInputDto`, `EvaluationResultDto`, `EvaluationResultItemDto`, `EvaluationListItemDto` (и `Grading/` със Strategy за оценка) |
+| `Criteria` | `CriterionService` | `CriterionItemDto`, `CriterionInputDto` |
+| `Assignments` | `AssignmentService` | `AssignmentListItemDto`, `AssignmentDetailsDto`, `SubmissionItemDto`, `CreateAssignmentInputDto`, `SubmitWorkInputDto`, `FileDownloadDto`, `MentorPlacementOptionDto` (и `IFileStorage`, `LatePolicy`) |
+| `Hiring` | `HiringService` | `CompletionInfoDto`, `CompletePlacementInputDto` |
+| `Messaging` | `MessagingService` | `ConversationItemDto`, `ConversationViewDto`, `MessageItemDto` |
+| `Network` | `NetworkService` | `PersonItemDto`, `NetworkOverviewDto` |
+| `Profiles` | `ProfileService` | `ProfileViewDto`, `ProfileInputDto`, `ProfileEntryItemDto`, `ProfileEntryInputDto`, `CompletedInternshipItemDto` |
+| `Notifications` | `NotificationService` | `NotificationItemDto` |
+| `Periods` | `PeriodService` | `PeriodItemDto`, `PeriodInputDto`, `PeriodOptionDto` |
+| `Organizations` | `OrganizationService` | `OrganizationItemDto`, `OrganizationInputDto`, `OrganizationOptionDto` |
+| `Reports` | `ReportService` | `ReportFilterDto`, `ReportFilterOptionsDto`, `ReportRowDto`, `ReportSummaryDto`, `PlacementReportDto` (и `ReportCsv` за експорт) |
+| `Shared` | – | общи помощници (`UserRoles`) |
 
 ## 5. Как се добавя нова функция
 
