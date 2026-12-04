@@ -86,6 +86,12 @@
                     <a class="nav-link @(IsIn("positions") ? "is-active" : "")" asp-controller="Positions" asp-action="Index" aria-current="@(IsIn("positions") ? "page" : null)">
                         <svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg><span class="nav-label">Позиции</span>
                     </a>
+                    @if (isEmployer)
+                    {
+                        <a class="nav-link @(IsIn("employerpositions") ? "is-active" : "")" asp-controller="EmployerPositions" asp-action="Index" aria-current="@(IsIn("employerpositions") ? "page" : null)">
+                            <svg class="icon" aria-hidden="true"><use href="#i-building"/></svg><span class="nav-label">Моите позиции</span>
+                        </a>
+                    }
 
                     <div class="nav-dropdown nav-dropdown-right">
                         <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true">

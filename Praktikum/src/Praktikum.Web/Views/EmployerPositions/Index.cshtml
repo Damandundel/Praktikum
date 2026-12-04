@@ -1,0 +1,58 @@
+@model IReadOnlyList<PositionListItemDto>
+@{
+    ViewData["Title"] = "Моите позиции";
+}
+
+<div class="page-header page-header-actions">
+    <h1>Моите позиции</h1>
+    <a class="btn btn-primary" asp-action="Create">Нова позиция</a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="card empty-state"><p>Още нямате публикувани позиции.</p></div>
+}
+else
+{
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Заглавие</th>
+                    <th>Период</th>
+                    <th>Срок</th>
+                    <th>Места</th>
+                    <th>Кандидатури</th>
+                    <th>Статус</th>
+                    <th><span class="visually-hidden">Действия</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var position in Model)
+                {
+                    <tr>
+                        <td data-label="Заглавие">@position.Title</td>
+                        <td data-label="Период">@position.PeriodName</td>
+                        <td data-label="Срок">@position.ApplicationDeadline.ToString("dd.MM.yyyy")</td>
+                        <td data-label="Места">@position.FreeSpots / @position.Capacity</td>
+                        <td data-label="Кандидатури">@position.ApplicationsCount</td>
+                        <td data-label="Статус">
+                            <span class="badge @(position.IsOpen ? "badge-success" : "badge-muted")">@(position.IsOpen ? "Отворена" : "Затворена")</span>
+                        </td>
+                        <td class="actions">
+                            <a class="btn btn-outline btn-small" asp-action="Edit" asp-route-id="@position.Id">Редакция</a>
+                            <form asp-action="Toggle" asp-route-id="@position.Id" method="post" class="inline-form">
+                                <input type="hidden" name="open" value="@((!position.IsOpen).ToString().ToLowerInvariant())" />
+                                <button type="submit" class="btn btn-outline btn-small">@(position.IsOpen ? "Затвори" : "Отвори")</button>
+                            </form>
+                            <form asp-action="Delete" asp-route-id="@position.Id" method="post" class="inline-form"
+                                  data-confirm="Сигурни ли сте, че искате да изтриете позицията?">
+                                <button type="submit" class="btn btn-danger btn-small">Изтрий</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
