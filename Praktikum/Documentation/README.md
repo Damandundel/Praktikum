@@ -30,6 +30,7 @@
 | [struktura-na-proekta.md](struktura-na-proekta.md) | Структура на решението, видове класове (Entity, DTO, ViewModel), папка на функция и път на данните |
 | [vizia-i-plan.md](vizia-i-plan.md) | Визия: роли, процес, поверителност, нови таблици и план по етапи |
 | [proektirane-i-realizaciya.md](proektirane-i-realizaciya.md) | Втора глава: проектиране и реализация на основата (вход, роли, база, позиции, грешки, тестове) |
+| [etap-2-otchet.md](etap-2-otchet.md) | Отчет за етапа: връзки, реализирани функционалности и оставащи задачи |
 
 Към Етап 2 принадлежи и кодът на основата в `Praktikum/src` и `Praktikum/tests`.
 
