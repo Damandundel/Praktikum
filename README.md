@@ -46,6 +46,48 @@ Praktikum.sln
 Поток на заявката: `Controller → Service → Repository → DbContext`.
 Зависимости между проектите: `Web → Services → Data → Data.Models`, а `Common` се ползва от всички слоеве.
 
+## Връзки
+
+- Хранилище: https://github.com/Damandundel/Praktikum
+- Документация: [Praktikum/Documentation](Praktikum/Documentation/README.md)
+- Отчет за Етап 2 (реализирано и оставащо): [etap-2-otchet.md](Praktikum/Documentation/etap-2-otchet.md)
+
+## Локално стартиране
+
+Изисквания: [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) и Docker.
+
+```bash
+# 1. SQL Server в Docker (паролата е само за локална разработка)
+docker run -e ACCEPT_EULA=Y -e MSSQL_SA_PASSWORD="<вашата-парола>" -p 1450:1433 --name praktikum-sql -d mcr.microsoft.com/mssql/server:2022-latest
+
+# 2. Connection string се пази в User Secrets, никога в хранилището
+dotnet user-secrets init --project Praktikum/src/Praktikum.Web
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Server=localhost,1450;Database=Praktikum;User Id=sa;Password=<вашата-парола>;TrustServerCertificate=True" --project Praktikum/src/Praktikum.Web
+
+# 3. Стартиране (миграциите и началните данни се прилагат автоматично)
+dotnet run --project Praktikum/src/Praktikum.Web
+```
+
+## Демо акаунти
+
+Паролата на всички демо акаунти е `Demo#2027pass`. Тя е публична, само за демо и не е свързана с реални акаунти.
+
+| Роля | Имейл |
+|------|-------|
+| Администратор | admin@praktikum.demo |
+| Координатор | coordinator@praktikum.demo |
+| Работодател | employer@praktikum.demo |
+| Наставник | mentor@praktikum.demo |
+| Ученик | student@praktikum.demo |
+
+Основният начин на работа за демонстрация: работодателят създава позиция в „Моите позиции“, а ученикът я намира в „Позиции“ и отваря детайлите ѝ.
+
+## Тестове
+
+```bash
+dotnet test   # 15 unit + 31 интеграционни теста, без Docker и SQL Server
+```
+
 ## CI
 
 Работният процес `.github/workflows/ci.yml` изгражда решението и изпълнява тестовете при всеки
