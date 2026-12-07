@@ -59,6 +59,7 @@ $(function () {
     }
 
     initChat();
+    initLanguagePicker();
 });
 
 // ------------------------------------------------------- визуални ефекти
@@ -167,6 +168,23 @@ function initAccessibility() {
         }
         save(settings);
         apply(settings);
+    });
+}
+
+// ------------------------------------------------------------ избор на език
+// Във формата за вход и регистрация смяната на държавата превежда страницата веднага:
+// изпраща малка форма към /Language/Set със същия антифалшификационен токен.
+// Без JavaScript изборът се прилага при изпращане на самата форма.
+function initLanguagePicker() {
+    $('[data-lang-picker] input[name="Language"]').on('change', function () {
+        var $form = $(this).closest('form');
+        var token = $form.find('input[name="__RequestVerificationToken"]').val();
+        $('<form method="post" action="/Language/Set" hidden></form>')
+            .append($('<input type="hidden" name="language">').val(this.value))
+            .append($('<input type="hidden" name="returnUrl">').val(location.pathname + location.search))
+            .append($('<input type="hidden" name="__RequestVerificationToken">').val(token))
+            .appendTo(document.body)
+            .trigger('submit');
     });
 }
 

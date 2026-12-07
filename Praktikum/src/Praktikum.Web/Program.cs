@@ -13,6 +13,7 @@ using Praktikum.Data.Models;
 using Praktikum.Data.Repositories;
 using Praktikum.Data.Seeding;
 using Praktikum.Services.Positions;
+using Praktikum.Web;
 using Praktikum.Web.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -56,9 +57,14 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.AccessDeniedPath = "/Error/403";
 });
 
-// Разрешава кирилица в HTML, като <, >, &, " и ' продължават да се кодират (защита от XSS).
+// Разрешава кирилица, немските букви и типографските кавички в HTML,
+// като <, >, &, " и ' продължават да се кодират (защита от XSS).
 builder.Services.Configure<WebEncoderOptions>(options =>
-    options.TextEncoderSettings = new TextEncoderSettings(UnicodeRanges.BasicLatin, UnicodeRanges.Cyrillic));
+    options.TextEncoderSettings = new TextEncoderSettings(
+        UnicodeRanges.BasicLatin, UnicodeRanges.Latin1Supplement, UnicodeRanges.Cyrillic, UnicodeRanges.GeneralPunctuation));
+
+// Преводи: ключът е българският текст, преводите са в Resources/SharedResource.{en,de}.resx.
+builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
 
 // Dependency Injection: Controller -> Service -> UnitOfWork/Repository -> DbContext.
 builder.Services.AddSingleton(TimeProvider.System);
@@ -72,10 +78,12 @@ builder.Services.AddAuthorization(options =>
 });
 
 builder.Services.AddControllersWithViews(options =>
-{
-    // Всички POST/PUT/DELETE заявки изискват антифалшификационен токен (защита от CSRF).
-    options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
-});
+    {
+        // Всички POST/PUT/DELETE заявки изискват антифалшификационен токен (защита от CSRF).
+        options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+    })
+    .AddDataAnnotationsLocalization(options =>
+        options.DataAnnotationLocalizerProvider = (_, factory) => factory.Create(typeof(SharedResource)));
 
 var app = builder.Build();
 
@@ -110,13 +118,14 @@ app.UseStatusCodePagesWithReExecute("/Error/{0}");
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 
-// Фиксирана (инвариантна) култура за числата и датите във формите.
-var invariantCulture = new[] { CultureInfo.InvariantCulture };
+// Езикът на интерфейса (български, английски или немски) идва от бисквитката с избора на потребителя,
+// а ако няма такава – от езика на браузъра. Културата за числата и датите във формите остава
+// инвариантна, за да се четат еднакво на всеки език.
 app.UseRequestLocalization(new RequestLocalizationOptions
 {
-    DefaultRequestCulture = new RequestCulture(CultureInfo.InvariantCulture),
-    SupportedCultures = invariantCulture,
-    SupportedUICultures = invariantCulture,
+    DefaultRequestCulture = new RequestCulture(CultureInfo.InvariantCulture, new CultureInfo(Languages.Default)),
+    SupportedCultures = new[] { CultureInfo.InvariantCulture },
+    SupportedUICultures = Languages.Cultures.ToList(),
 });
 
 app.UseRouting();

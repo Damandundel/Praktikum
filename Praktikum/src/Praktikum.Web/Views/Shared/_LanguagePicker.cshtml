@@ -1,0 +1,19 @@
+@* Избор на държава и език в самата форма за вход или регистрация.
+   Изборът се запомня при изпращане на формата; с JavaScript страницата се превежда веднага. *@
+@model string
+<fieldset class="lang-picker" data-lang-picker>
+    <legend>@L["Държава и език"]</legend>
+    <div class="lang-picker-options">
+        @foreach (var language in Languages.All)
+        {
+            <label class="lang-card" lang="@language.Code">
+                <input type="radio" name="Language" value="@language.Code" checked="@(language.Code == Model)" />
+                <svg class="flag" aria-hidden="true"><use href="#flag-@language.Code"/></svg>
+                <span class="lang-card-text">
+                    <strong>@language.Country</strong>
+                    <span>@language.NativeName</span>
+                </span>
+            </label>
+        }
+    </div>
+</fieldset>

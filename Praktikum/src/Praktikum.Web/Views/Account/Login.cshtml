@@ -13,6 +13,8 @@
         <div asp-validation-summary="ModelOnly" class="validation-summary-errors" role="alert"></div>
         <input type="hidden" asp-for="ReturnUrl" />
 
+        <partial name="_LanguagePicker" model="Model.Language" />
+
         <div class="form-group">
             <label asp-for="Email"></label>
             <input asp-for="Email" autocomplete="username" autofocus />

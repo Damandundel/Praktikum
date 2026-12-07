@@ -10,6 +10,8 @@
     <form asp-action="Register" method="post" novalidate>
         <div asp-validation-summary="ModelOnly" class="validation-summary-errors" role="alert"></div>
 
+        <partial name="_LanguagePicker" model="Model.Language" />
+
         <div class="form-row">
             <div class="form-group">
                 <label asp-for="FirstName"></label>

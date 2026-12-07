@@ -22,4 +22,7 @@ public class LoginViewModel
 
     /// <summary>Къде да бъде върнат потребителят след входа (проверява се дали е локален адрес).</summary>
     public string? ReturnUrl { get; set; }
+
+    /// <summary>Избраният език на интерфейса (bg, en или de); запомня се в бисквитка.</summary>
+    public string Language { get; set; } = Infrastructure.Languages.Default;
 }

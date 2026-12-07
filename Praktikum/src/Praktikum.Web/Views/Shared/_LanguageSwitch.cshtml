@@ -1,0 +1,19 @@
+@* Бърза смяна на езика (горната лента и долната част): малка форма към LanguageController. *@
+@{
+    var current = Languages.Current;
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+}
+<form class="lang-switch" asp-controller="Language" asp-action="Set" method="post" aria-label="@L["Език"]">
+    <input type="hidden" name="returnUrl" value="@returnUrl" />
+    @foreach (var language in Languages.All)
+    {
+        <button type="submit" name="language" value="@language.Code"
+                class="lang-option @(language.Code == current ? "is-current" : "")"
+                aria-pressed="@(language.Code == current ? "true" : "false")"
+                lang="@language.Code" title="@language.Country · @language.NativeName">
+            <svg class="flag" aria-hidden="true"><use href="#flag-@language.Code"/></svg>
+            <span class="lang-code">@language.Code.ToUpperInvariant()</span>
+            <span class="visually-hidden">@language.NativeName</span>
+        </button>
+    }
+</form>

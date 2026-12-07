@@ -29,7 +29,7 @@
 
 }
 <!DOCTYPE html>
-<html lang="bg">
+<html lang="@Languages.Current">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -52,6 +52,7 @@
     </script>
 </head>
 <body>
+    <partial name="_Flags" />
     <a class="skip-link" href="#main">Към съдържанието</a>
     <div class="scroll-progress" aria-hidden="true"></div>
 
@@ -164,6 +165,7 @@
             </div>
         </div>
         <div class="container footer-inner">
+            <partial name="_LanguageSwitch" />
             <span>&copy; 2026 Praktikum - дипломен проект</span>
             <span>Всички данни в демо версията са измислени.</span>
         </div>

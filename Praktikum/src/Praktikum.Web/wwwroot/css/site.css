@@ -866,3 +866,18 @@ textarea { resize: vertical; }
 }
 html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-motion="reduce"] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 html[data-motion="reduce"] .reveal { opacity: 1; transform: none; }
+
+/* ---------------------------------------------------------------- избор на език */
+.flag { width: 1.5rem; height: 1rem; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.15); flex: none; }
+.lang-switch { display: inline-flex; gap: .25rem; }
+.lang-option { display: inline-flex; align-items: center; gap: .35rem; padding: .25rem .5rem; border: 1px solid transparent; border-radius: 999px; background: none; color: inherit; font: inherit; font-size: .8rem; cursor: pointer; }
+.lang-option.is-current, .lang-option:hover { border-color: currentColor; }
+.lang-picker { border: 0; padding: 0; margin: 0 0 1rem; }
+.lang-picker legend { font-weight: 600; margin-bottom: .5rem; }
+.lang-picker-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .5rem; }
+.lang-card { display: flex; align-items: center; gap: .6rem; padding: .6rem .75rem; border: 1px solid var(--border, #ccc); border-radius: 10px; cursor: pointer; }
+.lang-card input { position: absolute; opacity: 0; pointer-events: none; }
+.lang-card:has(input:checked) { border-color: var(--primary, #0a66c2); box-shadow: 0 0 0 2px var(--primary, #0a66c2) inset; }
+.lang-card:has(input:focus-visible) { outline: 3px solid var(--primary, #0a66c2); outline-offset: 2px; }
+.lang-card-text { display: flex; flex-direction: column; line-height: 1.2; }
+.lang-card-text span { font-size: .8rem; opacity: .75; }

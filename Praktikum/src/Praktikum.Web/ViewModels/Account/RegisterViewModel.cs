@@ -42,4 +42,7 @@ public class RegisterViewModel
     [Compare(nameof(Password), ErrorMessage = "Паролите не съвпадат.")]
     [Display(Name = "Потвърждение на паролата")]
     public string ConfirmPassword { get; set; } = string.Empty;
+
+    /// <summary>Избраният език на интерфейса (bg, en или de); запомня се в бисквитка.</summary>
+    public string Language { get; set; } = Infrastructure.Languages.Default;
 }

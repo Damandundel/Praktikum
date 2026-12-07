@@ -1,8 +1,11 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
+using System.Globalization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 using Praktikum.Common;
 using Praktikum.Data.Models;
+using Praktikum.Web.Infrastructure;
 using Praktikum.Web.ViewModels.Account;
 
 namespace Praktikum.Web.Controllers;
@@ -16,15 +19,18 @@ public class AccountController : Controller
     private readonly SignInManager<ApplicationUser> _signInManager;
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly ILogger<AccountController> _logger;
+    private readonly IStringLocalizer<SharedResource> _localizer;
 
     public AccountController(
         SignInManager<ApplicationUser> signInManager,
         UserManager<ApplicationUser> userManager,
-        ILogger<AccountController> logger)
+        ILogger<AccountController> logger,
+        IStringLocalizer<SharedResource> localizer)
     {
         _signInManager = signInManager;
         _userManager = userManager;
         _logger = logger;
+        _localizer = localizer;
     }
 
     [HttpGet]
@@ -36,7 +42,7 @@ public class AccountController : Controller
             return RedirectToAction("Index", "Home");
         }
 
-        return View(new LoginViewModel { ReturnUrl = returnUrl });
+        return View(new LoginViewModel { ReturnUrl = returnUrl, Language = Languages.Current });
     }
 
     [HttpPost]
@@ -44,6 +50,8 @@ public class AccountController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Login(LoginViewModel model)
     {
+        ApplyLanguage(model.Language);
+
         if (!ModelState.IsValid)
         {
             return View(model);
@@ -54,7 +62,7 @@ public class AccountController : Controller
         // Деактивиран потребител не може да влезе, но получава същото общо съобщение.
         if (user is null || !user.IsActive)
         {
-            ModelState.AddModelError(string.Empty, InvalidLoginMessage);
+            ModelState.AddModelError(string.Empty, _localizer[InvalidLoginMessage]);
             return View(model);
         }
 
@@ -70,9 +78,9 @@ public class AccountController : Controller
 
         ModelState.AddModelError(
             string.Empty,
-            result.IsLockedOut
+            _localizer[result.IsLockedOut
                 ? "Профилът е временно заключен след няколко неуспешни опита. Опитайте отново след 5 минути."
-                : InvalidLoginMessage);
+                : InvalidLoginMessage]);
 
         return View(model);
     }
@@ -95,7 +103,7 @@ public class AccountController : Controller
             return RedirectToAction("Index", "Home");
         }
 
-        return View(new RegisterViewModel());
+        return View(new RegisterViewModel { Language = Languages.Current });
     }
 
     /// <summary>
@@ -107,6 +115,8 @@ public class AccountController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Register(RegisterViewModel model)
     {
+        ApplyLanguage(model.Language);
+
         if (!ModelState.IsValid)
         {
             return View(model);
@@ -127,7 +137,7 @@ public class AccountController : Controller
         {
             foreach (var error in createResult.Errors)
             {
-                ModelState.AddModelError(string.Empty, error.Description);
+                ModelState.AddModelError(string.Empty, _localizer.Translate(error.Description));
             }
 
             return View(model);
@@ -138,6 +148,21 @@ public class AccountController : Controller
 
         _logger.LogInformation("Регистриран е нов ученик {UserId}.", user.Id);
         return RedirectToAction("Index", "Home");
+    }
+
+    /// <summary>
+    /// Езикът, избран във формата за вход или регистрация: запомня се за следващите страници
+    /// и се прилага веднага, за да е на този език и евентуалното съобщение за грешка.
+    /// </summary>
+    private void ApplyLanguage(string? language)
+    {
+        if (!Languages.IsSupported(language))
+        {
+            return;
+        }
+
+        Languages.Remember(Response, language!);
+        CultureInfo.CurrentUICulture = new CultureInfo(language!);
     }
 
     /// <summary>Пренасочва само към адреси в нашия сайт (защита от open redirect).</summary>

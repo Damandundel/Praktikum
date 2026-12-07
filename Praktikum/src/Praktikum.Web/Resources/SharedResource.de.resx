@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Вход" xml:space="preserve"><value>Anmelden</value></data>
+  <data name="Грешен имейл или парола." xml:space="preserve"><value>Falsche E-Mail-Adresse oder falsches Passwort.</value></data>
+  <data name="Държава и език" xml:space="preserve"><value>Land und Sprache</value></data>
+  <data name="Език" xml:space="preserve"><value>Sprache</value></data>
+  <data name="Профилът е временно заключен след няколко неуспешни опита. Опитайте отново след 5 минути." xml:space="preserve"><value>Ihr Konto ist nach mehreren Fehlversuchen vorübergehend gesperrt. Versuchen Sie es in 5 Minuten erneut.</value></data>
+</root>

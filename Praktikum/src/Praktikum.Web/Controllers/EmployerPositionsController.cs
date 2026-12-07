@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 using Praktikum.Common;
 using Praktikum.Services.Positions;
 using Praktikum.Web.Infrastructure;
@@ -13,10 +14,12 @@ namespace Praktikum.Web.Controllers;
 public class EmployerPositionsController : Controller
 {
     private readonly IPositionService _positionService;
+    private readonly IStringLocalizer<SharedResource> _localizer;
 
-    public EmployerPositionsController(IPositionService positionService)
+    public EmployerPositionsController(IPositionService positionService, IStringLocalizer<SharedResource> localizer)
     {
         _positionService = positionService;
+        _localizer = localizer;
     }
 
     [HttpGet("")]
@@ -53,11 +56,11 @@ public class EmployerPositionsController : Controller
 
         if (result.Failed)
         {
-            ModelState.AddModelError(string.Empty, result.Error);
+            ModelState.AddModelError(string.Empty, _localizer.Translate(result.Error));
             return View("Form", await BuildFormAsync(model));
         }
 
-        TempData["Success"] = "Позицията е създадена.";
+        TempData["Success"] = _localizer["Позицията е създадена."].Value;
         return RedirectToAction(nameof(Index));
     }
 
@@ -103,11 +106,11 @@ public class EmployerPositionsController : Controller
 
         if (result.Failed)
         {
-            ModelState.AddModelError(string.Empty, result.Error);
+            ModelState.AddModelError(string.Empty, _localizer.Translate(result.Error));
             return View("Form", await BuildFormAsync(model));
         }
 
-        TempData["Success"] = "Промените са запазени.";
+        TempData["Success"] = _localizer["Промените са запазени."].Value;
         return RedirectToAction(nameof(Index));
     }
 
@@ -150,11 +153,11 @@ public class EmployerPositionsController : Controller
         var result = await action();
         if (result.Failed)
         {
-            TempData["Error"] = result.Error;
+            TempData["Error"] = _localizer.Translate(result.Error);
         }
         else
         {
-            TempData["Success"] = successMessage;
+            TempData["Success"] = _localizer[successMessage].Value;
         }
     }
 }
