@@ -20,12 +20,16 @@
     var isEmployer = User.IsInRole(GlobalConstants.Roles.Employer);
     var isManager = User.IsInRole(GlobalConstants.Roles.Coordinator) || User.IsInRole(GlobalConstants.Roles.Administrator);
 
-    var roleLabel = isStudent ? "Ученик"
+    var roleLabel = L[isStudent ? "Ученик"
         : isMentor ? "Наставник"
         : isEmployer ? "Работодател"
         : User.IsInRole(GlobalConstants.Roles.Administrator) ? "Администратор"
         : isManager ? "Координатор"
-        : string.Empty;
+        : string.Empty];
+
+    // Датата в шапката е на езика на интерфейса (форматът на формите остава общ).
+    var uiCulture = System.Globalization.CultureInfo.CurrentUICulture;
+    var today = DateTime.Now.ToString("dddd, d MMMM yyyy", uiCulture);
 
 }
 <!DOCTYPE html>
@@ -34,8 +38,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="Praktikum - платформа за ученически стажове: профили, позиции, задания, оценяване и чат." />
+    <meta name="description" content="@L["Praktikum - платформа за ученически стажове: профили, позиции, задания, оценяване и чат."]" />
     <title>@ViewData["Title"] - Praktikum</title>
+    <link rel="preload" href="~/fonts/playfair-display-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <script>
         // Запазените настройки за достъпност се прилагат преди изчертаването, за да няма примигване.
@@ -52,9 +57,9 @@
     </script>
 </head>
 <body>
-    <partial name="_Flags" />
-    <a class="skip-link" href="#main">Към съдържанието</a>
+    <a class="skip-link" href="#main">@L["Към съдържанието"]</a>
     <div class="scroll-progress" aria-hidden="true"></div>
+    <partial name="_Flags" />
 
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
         <symbol id="i-home" viewBox="0 0 24 24"><path d="M12 3 2.5 11.2l1.3 1.5L5 11.7V21h5.5v-6h3v6H19v-9.3l1.2 1 1.3-1.5z"/></symbol>
@@ -71,32 +76,38 @@
     </svg>
 
     <header class="site-header" role="banner">
+        <div class="masthead-bar">
+            <div class="container">
+                <span><time datetime="@DateTime.Now.ToString("yyyy-MM-dd")">@today</time><span class="edition"> · @L["Издание за ученици, фирми и училища"]</span></span>
+                <partial name="_LanguageSwitch" />
+            </div>
+        </div>
         <div class="container header-inner">
-            <a class="brand" asp-controller="Home" asp-action="Index" aria-label="Praktikum - начало"><span class="brand-mark" aria-hidden="true">P</span>Praktikum</a>
+            <a class="brand" asp-controller="Home" asp-action="Index" aria-label="@L["Praktikum - начало"]"><span class="brand-mark" aria-hidden="true">P</span>Praktikum</a>
 
-            <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Отвори менюто">
+            <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="@L["Отвори менюто"]">
                 <span></span><span></span><span></span>
             </button>
 
-            <nav id="site-nav" class="site-nav" aria-label="Основна навигация">
+            <nav id="site-nav" class="site-nav" aria-label="@L["Основна навигация"]">
                 @if (isAuthenticated)
                 {
                     <a class="nav-link @(IsIn("home") ? "is-active" : "")" asp-controller="Home" asp-action="Index" aria-current="@(IsIn("home") ? "page" : null)">
-                        <svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span class="nav-label">Начало</span>
+                        <svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span class="nav-label">@L["Начало"]</span>
                     </a>
                     <a class="nav-link @(IsIn("positions") ? "is-active" : "")" asp-controller="Positions" asp-action="Index" aria-current="@(IsIn("positions") ? "page" : null)">
-                        <svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg><span class="nav-label">Позиции</span>
+                        <svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg><span class="nav-label">@L["Позиции"]</span>
                     </a>
                     @if (isEmployer)
                     {
                         <a class="nav-link @(IsIn("employerpositions") ? "is-active" : "")" asp-controller="EmployerPositions" asp-action="Index" aria-current="@(IsIn("employerpositions") ? "page" : null)">
-                            <svg class="icon" aria-hidden="true"><use href="#i-building"/></svg><span class="nav-label">Моите позиции</span>
+                            <svg class="icon" aria-hidden="true"><use href="#i-building"/></svg><span class="nav-label">@L["Моите позиции"]</span>
                         </a>
                     }
 
                     <div class="nav-dropdown nav-dropdown-right">
                         <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true">
-                            <span class="avatar" aria-hidden="true">@initials</span><span class="nav-label">Аз <span class="nav-caret"></span></span>
+                            <span class="avatar" aria-hidden="true">@initials</span><span class="nav-label">@L["Аз"] <span class="nav-caret"></span></span>
                         </button>
                         <div class="dropdown-menu">
                             <div class="menu-user">
@@ -105,7 +116,7 @@
                             </div>
                             <div class="menu-separator"></div>
                             <form asp-controller="Account" asp-action="Logout" method="post">
-                                <button type="submit" class="is-danger">Изход</button>
+                                <button type="submit" class="is-danger">@L["Изход"]</button>
                             </form>
                         </div>
                     </div>
@@ -114,9 +125,9 @@
                 {
                     <span class="nav-spacer"></span>
                     <a class="nav-link" asp-controller="Account" asp-action="Login">
-                        <svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><span class="nav-label">Вход</span>
+                        <svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><span class="nav-label">@L["Вход"]</span>
                     </a>
-                    <a class="btn btn-primary btn-small" asp-controller="Account" asp-action="Register" style="align-self:center">Регистрация</a>
+                    <a class="btn btn-primary btn-small" asp-controller="Account" asp-action="Register">@L["Регистрация"]</a>
                 }
             </nav>
         </div>
@@ -136,38 +147,40 @@
     </main>
 
     <footer class="site-footer" role="contentinfo">
+        <div class="container footer-headline">
+            <p>@L["Първата ти работа"] <em>@L["започва в училище."]</em></p>
+        </div>
         <div class="container footer-grid">
             <div>
                 <h2>Praktikum</h2>
-                <p>Платформа за ученически стажове: профил, кандидатстване, задания, оценка и предложение за интервю.</p>
-                <p>Дипломен проект на ЧПГДН „СофтУни Будител“.</p>
+                <p>@L["Платформа за ученически стажове: профил, кандидатстване, задания, оценка и предложение за интервю."]</p>
+                <p>@L["Дипломен проект на ЧПГДН „СофтУни Будител“."]</p>
             </div>
             <div>
-                <h2>Връзки</h2>
+                <h2>@L["Връзки"]</h2>
                 <ul>
-                    <li><a asp-controller="Home" asp-action="Index">Начало</a></li>
-                    <li><a asp-controller="Positions" asp-action="Index">Стажантски позиции</a></li>
-                    <li><a asp-controller="Home" asp-action="Privacy">Поверителност</a></li>
+                    <li><a asp-controller="Home" asp-action="Index">@L["Начало"]</a></li>
+                    <li><a asp-controller="Positions" asp-action="Index">@L["Стажантски позиции"]</a></li>
+                    <li><a asp-controller="Home" asp-action="Privacy">@L["Поверителност"]</a></li>
                 </ul>
             </div>
             <div>
-                <h2 id="a11y-title">Достъпност</h2>
-                <p>Настройте как се показва сайтът. Изборът се запомня в този браузър.</p>
+                <h2 id="a11y-title">@L["Достъпност"]</h2>
+                <p>@L["Настройте как се показва сайтът. Изборът се запомня в този браузър."]</p>
                 <div class="a11y-controls" role="group" aria-labelledby="a11y-title">
-                    <button type="button" data-a11y="text" data-value="" aria-pressed="true" aria-label="Нормален размер на текста">A</button>
-                    <button type="button" data-a11y="text" data-value="lg" aria-pressed="false" aria-label="По-голям текст">A+</button>
-                    <button type="button" data-a11y="text" data-value="xl" aria-pressed="false" aria-label="Най-голям текст">A++</button>
-                    <button type="button" data-a11y="contrast" data-toggle="high" aria-pressed="false">Висок контраст</button>
-                    <button type="button" data-a11y="theme" data-toggle="light" aria-pressed="false">Светла тема</button>
-                    <button type="button" data-a11y="theme" data-toggle="dark" aria-pressed="false">Тъмна тема</button>
-                    <button type="button" data-a11y="motion" data-toggle="reduce" aria-pressed="false">Без анимации</button>
+                    <button type="button" data-a11y="text" data-value="" aria-pressed="true" aria-label="@L["Нормален размер на текста"]">A</button>
+                    <button type="button" data-a11y="text" data-value="lg" aria-pressed="false" aria-label="@L["По-голям текст"]">A+</button>
+                    <button type="button" data-a11y="text" data-value="xl" aria-pressed="false" aria-label="@L["Най-голям текст"]">A++</button>
+                    <button type="button" data-a11y="contrast" data-toggle="high" aria-pressed="false">@L["Висок контраст"]</button>
+                    <button type="button" data-a11y="theme" data-toggle="light" aria-pressed="false">@L["Светла тема"]</button>
+                    <button type="button" data-a11y="theme" data-toggle="dark" aria-pressed="false">@L["Тъмна тема"]</button>
+                    <button type="button" data-a11y="motion" data-toggle="reduce" aria-pressed="false">@L["Без анимации"]</button>
                 </div>
             </div>
         </div>
         <div class="container footer-inner">
-            <partial name="_LanguageSwitch" />
-            <span>&copy; 2026 Praktikum - дипломен проект</span>
-            <span>Всички данни в демо версията са измислени.</span>
+            <span class="footer-colophon">&copy; 2026 Praktikum · @L["Дипломен проект"]</span>
+            <span>@L["Всички данни в демо версията са измислени."]</span>
         </div>
     </footer>
 
