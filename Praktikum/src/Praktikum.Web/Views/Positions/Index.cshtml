@@ -1,22 +1,23 @@
 @model Praktikum.Web.ViewModels.Positions.PositionIndexViewModel
 @{
-    ViewData["Title"] = "Стажантски позиции";
+    ViewData["Title"] = L["Стажантски позиции"];
 }
 
-<div class="page-header">
-    <h1>Стажантски позиции</h1>
-    <p class="muted">Позиции, за които в момента може да се кандидатства.</p>
-</div>
+<header class="page-header">
+    <p class="kicker">@L["Раздел · Обяви"]</p>
+    <h1>@L["Стажантски позиции"]</h1>
+    <p class="muted">@L["Позиции, за които в момента може да се кандидатства."]</p>
+</header>
 
 <form method="get" class="filter-bar" role="search">
     <div class="form-group">
-        <label for="search">Търсене</label>
-        <input type="text" id="search" name="search" value="@Model.Search" placeholder="Заглавие или организация" />
+        <label for="search">@L["Търсене"]</label>
+        <input type="text" id="search" name="search" value="@Model.Search" placeholder="@L["Заглавие или организация"]" />
     </div>
     <div class="form-group">
-        <label for="periodId">Период</label>
+        <label for="periodId">@L["Период"]</label>
         <select id="periodId" name="periodId">
-            <option value="">Всички периоди</option>
+            <option value="">@L["Всички периоди"]</option>
             @foreach (var period in Model.Periods)
             {
                 <option value="@period.Id" selected="@(Model.PeriodId == period.Id)">@period.Name</option>
@@ -24,31 +25,34 @@
         </select>
     </div>
     <div class="filter-actions">
-        <button type="submit" class="btn btn-primary">Търси</button>
-        <a class="btn btn-outline" asp-action="Index">Изчисти</a>
+        <button type="submit" class="btn btn-primary">@L["Търси"]</button>
+        <a class="btn btn-outline" asp-action="Index">@L["Изчисти"]</a>
     </div>
 </form>
 
 @if (Model.Positions.Count == 0)
 {
     <div class="card empty-state">
-        <p>Няма позиции, отговарящи на търсенето.</p>
+        <p>@L["Няма позиции, отговарящи на търсенето."]</p>
     </div>
 }
 else
 {
+    <p class="result-count">@L["Намерени обяви: {0}", Model.Positions.Count]</p>
     <div class="card-grid">
         @foreach (var position in Model.Positions)
         {
             <article class="card position-card">
+                <p class="kicker">@position.OrganizationName</p>
                 <h2><a asp-action="Details" asp-route-id="@position.Id">@position.Title</a></h2>
-                <p class="muted">@position.OrganizationName</p>
                 <dl class="meta">
-                    <div><dt>Период</dt><dd>@position.PeriodName</dd></div>
-                    <div><dt>Срок за кандидатстване</dt><dd>@position.ApplicationDeadline.ToString("dd.MM.yyyy")</dd></div>
-                    <div><dt>Свободни места</dt><dd>@position.FreeSpots от @position.Capacity</dd></div>
+                    <div><dt>@L["Период"]</dt><dd>@position.PeriodName</dd></div>
+                    <div><dt>@L["Свободни места"]</dt><dd>@L["{0} от {1}", position.FreeSpots, position.Capacity]</dd></div>
                 </dl>
-                <a class="btn btn-outline btn-small" asp-action="Details" asp-route-id="@position.Id">Виж повече</a>
+                <div class="position-foot">
+                    <span class="deadline-stamp">@L["Срок"] <strong>@position.ApplicationDeadline.ToString("dd.MM")</strong></span>
+                    <a class="btn btn-outline btn-small btn-arrow" asp-action="Details" asp-route-id="@position.Id">@L["Виж повече"]</a>
+                </div>
             </article>
         }
     </div>

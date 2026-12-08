@@ -1,11 +1,14 @@
-@model Praktikum.Web.Models.ErrorViewModel
+﻿@model Praktikum.Web.Models.ErrorViewModel
 @{
-    ViewData["Title"] = "Нямате достъп";
+    ViewData["Title"] = L["Нямате достъп"];
 }
 
 <section class="error-page">
-    <p class="error-code">403</p>
-    <h1>Нямате достъп до тази страница</h1>
-    <p>Профилът ви няма нужните права. Ако смятате, че това е грешка, свържете се с координатора.</p>
-    <a class="btn btn-primary" asp-controller="Home" asp-action="Index">Към началото</a>
+    <p class="error-code" aria-hidden="true">403</p>
+    <div>
+        <p class="kicker">@L["Поправка"] · 403</p>
+        <h1>@L["Нямате достъп до тази страница"]</h1>
+        <p class="lead">@L["Профилът ви няма нужните права. Ако смятате, че това е грешка, свържете се с координатора."]</p>
+        <a class="btn btn-primary btn-arrow" asp-controller="Home" asp-action="Index">@L["Към началото"]</a>
+    </div>
 </section>

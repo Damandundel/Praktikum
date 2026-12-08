@@ -1,91 +1,129 @@
-﻿@using System.Security.Claims
+@using System.Security.Claims
 @{
     var isAuthenticated = User.Identity?.IsAuthenticated == true;
-    ViewData["Title"] = isAuthenticated ? "Начало" : "Стажове, задания и кариера на едно място";
+    ViewData["Title"] = isAuthenticated ? L["Начало"] : L["Стажове, задания и кариера на едно място"];
+    var tickerWords = new[] { "Профил и CV", "Кандидатура", "Наставник", "Уроци", "Задания", "Оценка", "Интервю", "Чат" };
 }
 
 @if (!isAuthenticated)
 {
-    <section class="hero" aria-labelledby="hero-title">
-        <h1 id="hero-title">Praktikum</h1>
-        <p>
-            Система за управление на ученически стажове: създай профил като в LinkedIn, кандидатствай за позиция,
-            работи по задания като в Classroom и получи шанс за интервю.
-        </p>
-        <div class="hero-actions">
-            <a class="btn btn-primary" asp-controller="Account" asp-action="Register">Създай профил</a>
-            <a class="btn btn-outline" asp-controller="Account" asp-action="Login">Вход</a>
+    <section class="front" aria-labelledby="hero-title">
+        <div class="front-lead">
+            <p class="kicker">@L["Брой 01 · Ученически стажове"]</p>
+            <h1 id="hero-title" class="headline">
+                @L["Първата ти работа"]
+                <span class="scribble">@L["започва"]<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C 40 5, 80 17, 120 9 S 178 5, 197 11" /></svg></span>
+                @L["в"] <span class="marker">@L["училище"]</span>.
+            </h1>
+            <p class="lead drop-cap">@L["Система за управление на ученически стажове: създай профил като в LinkedIn, кандидатствай за позиция, работи по задания като в Classroom и получи шанс за интервю."]</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary btn-arrow" asp-controller="Account" asp-action="Register">@L["Създай профил"]</a>
+                <a class="btn btn-outline" asp-controller="Account" asp-action="Login">@L["Вход"]</a>
+            </div>
         </div>
-        <div class="hero-chips" aria-hidden="true">
-            <span>Профил и CV</span>
-            <span>Стажове</span>
-            <span>Задания</span>
-            <span>Интервю</span>
-        </div>
+
+        <aside class="front-side" aria-label="@L["В този брой"]">
+            <div class="stamp" aria-hidden="true">
+                <svg viewBox="0 0 200 200">
+                    <defs><path id="stamp-circle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs>
+                    <text><textPath href="#stamp-circle">@L["ДИПЛОМЕН ПРОЕКТ"] · 2027 · PRAKTIKUM · </textPath></text>
+                </svg>
+                <span class="stamp-core">P</span>
+            </div>
+            <div class="front-index">
+                <h2>@L["В този брой"]</h2>
+                <ol>
+                    <li><a href="#how-title">@L["Как работи"]</a><span>01</span></li>
+                    <li><a href="#who-title">@L["За кого е Praktikum"]</a><span>02</span></li>
+                    <li><a href="#rule-title">@L["Правилото за сроковете"]</a><span>03</span></li>
+                </ol>
+            </div>
+        </aside>
     </section>
 
-    <section aria-labelledby="how-title">
+    <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+            @for (var copy = 0; copy < 2; copy++)
+            {
+                foreach (var word in tickerWords)
+                {
+                    <span>@L[word]</span><span class="ticker-dot">✦</span>
+                }
+            }
+        </div>
+    </div>
+
+    <section class="reveal" aria-labelledby="how-title">
         <div class="section-head">
-            <h2 id="how-title">Как работи</h2>
-            <p>Четири стъпки от профила до интервюто.</p>
+            <h2 id="how-title"><span class="section-num">01</span>@L["Как работи"]</h2>
+            <p>@L["Четири стъпки от профила до интервюто."]</p>
         </div>
         <ol class="steps">
             <li>
-                <h3>Създай профил</h3>
-                <p>Добави училище, образование, предишни стажове и постижения. Свържи се с други ученици и фирми.</p>
+                <h3>@L["Създай профил"]</h3>
+                <p>@L["Добави училище, образование, предишни стажове и постижения. Свържи се с други ученици и фирми."]</p>
             </li>
             <li>
-                <h3>Кандидатствай</h3>
-                <p>Разгледай позициите, попитай фирмата в чата и изпрати кандидатура с мотивационно писмо.</p>
+                <h3>@L["Кандидатствай"]</h3>
+                <p>@L["Разгледай позициите, попитай фирмата в чата и изпрати кандидатура с мотивационно писмо."]</p>
             </li>
             <li>
-                <h3>Стажувай</h3>
-                <p>Получаваш наставник, уроци и задания със срокове. Предаването в срок носи пълните точки.</p>
+                <h3>@L["Стажувай"]</h3>
+                <p>@L["Получаваш наставник, уроци и задания със срокове. Предаването в срок носи пълните точки."]</p>
             </li>
             <li>
-                <h3>Получи оценка</h3>
-                <p>Наставникът те оценява, а фирмата решава дали да те покани на интервю.</p>
+                <h3>@L["Получи оценка"]</h3>
+                <p>@L["Наставникът те оценява, а фирмата решава дали да те покани на интервю."]</p>
             </li>
         </ol>
     </section>
 
-    <section aria-labelledby="who-title">
+    <section class="reveal" aria-labelledby="who-title">
         <div class="section-head">
-            <h2 id="who-title">За кого е Praktikum</h2>
-            <p>Всяка роля вижда само това, което ѝ трябва.</p>
+            <h2 id="who-title"><span class="section-num">02</span>@L["За кого е Praktikum"]</h2>
+            <p>@L["Всяка роля вижда само това, което ѝ трябва."]</p>
         </div>
         <div class="feature-grid">
-            <article class="card feature-card">
-                <div class="feature-icon" aria-hidden="true">&#127891;</div>
-                <h3>Ученици</h3>
-                <p>Намираш практика, водиш дневник, предаваш задания и виждаш оценките си на едно място.</p>
+            <article class="feature-card">
+                <span class="feature-icon" aria-hidden="true"><svg class="icon"><use href="#i-book"/></svg></span>
+                <h3>@L["Ученици"]</h3>
+                <p>@L["Намираш практика, водиш дневник, предаваш задания и виждаш оценките си на едно място."]</p>
             </article>
-            <article class="card feature-card">
-                <div class="feature-icon" aria-hidden="true">&#127970;</div>
-                <h3>Фирми</h3>
-                <p>Публикувате позиции, избирате стажанти, назначавате наставник и каните най-добрите на интервю.</p>
+            <article class="feature-card">
+                <span class="feature-icon" aria-hidden="true"><svg class="icon"><use href="#i-building"/></svg></span>
+                <h3>@L["Фирми"]</h3>
+                <p>@L["Публикувате позиции, избирате стажанти, назначавате наставник и каните най-добрите на интервю."]</p>
             </article>
-            <article class="card feature-card">
-                <div class="feature-icon" aria-hidden="true">&#128104;&#8205;&#127979;</div>
-                <h3>Наставници</h3>
-                <p>Давате уроци и задания, потвърждавате дневника и оценявате работата с ясни критерии.</p>
+            <article class="feature-card">
+                <span class="feature-icon" aria-hidden="true"><svg class="icon"><use href="#i-users"/></svg></span>
+                <h3>@L["Наставници"]</h3>
+                <p>@L["Давате уроци и задания, потвърждавате дневника и оценявате работата с ясни критерии."]</p>
             </article>
-            <article class="card feature-card">
-                <div class="feature-icon" aria-hidden="true">&#128214;</div>
-                <h3>Училища</h3>
-                <p>Учителят следи работата на учениците си и гарантира, че стажът е полезен и безопасен.</p>
+            <article class="feature-card">
+                <span class="feature-icon" aria-hidden="true"><svg class="icon"><use href="#i-grid"/></svg></span>
+                <h3>@L["Училища"]</h3>
+                <p>@L["Учителят следи работата на учениците си и гарантира, че стажът е полезен и безопасен."]</p>
             </article>
-            <article class="card feature-card">
-                <div class="feature-icon" aria-hidden="true">&#128172;</div>
-                <h3>Чат</h3>
-                <p>Лични разговори между ученик и фирма още преди стажа. Всеки разговор може да бъде докладван.</p>
+            <article class="feature-card">
+                <span class="feature-icon" aria-hidden="true"><svg class="icon"><use href="#i-chat"/></svg></span>
+                <h3>@L["Чат"]</h3>
+                <p>@L["Лични разговори между ученик и фирма още преди стажа. Всеки разговор може да бъде докладван."]</p>
             </article>
-            <article class="card feature-card">
-                <div class="feature-icon" aria-hidden="true">&#128274;</div>
-                <h3>Безопасност</h3>
-                <p>Паролите са защитени, а файловете и разговорите са достъпни само за участниците в тях.</p>
+            <article class="feature-card">
+                <span class="feature-icon" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+                <h3>@L["Безопасност"]</h3>
+                <p>@L["Паролите са защитени, а файловете и разговорите са достъпни само за участниците в тях."]</p>
             </article>
         </div>
+    </section>
+
+    <section class="pullquote reveal" aria-labelledby="rule-title">
+        <h2 id="rule-title" class="visually-hidden">@L["Правилото за сроковете"]</h2>
+        <blockquote>
+            <p>@L["Предаденото в срок носи пълните точки. След срока – с 20% по-малко."]</p>
+            <footer>@L["— Правилото за сроковете"]</footer>
+        </blockquote>
+        <a class="btn btn-primary btn-arrow" asp-controller="Account" asp-action="Register">@L["Започни сега"]</a>
     </section>
 }
 else
@@ -98,55 +136,56 @@ else
     var isEmployer = User.IsInRole(GlobalConstants.Roles.Employer);
     var isAdmin = User.IsInRole(GlobalConstants.Roles.Administrator);
     var isCoordinator = User.IsInRole(GlobalConstants.Roles.Coordinator);
-    var role = isStudent ? "Ученик" : isMentor ? "Наставник" : isEmployer ? "Работодател" : isAdmin ? "Администратор" : isCoordinator ? "Координатор" : "Потребител";
+    var role = L[isStudent ? "Ученик" : isMentor ? "Наставник" : isEmployer ? "Работодател" : isAdmin ? "Администратор" : isCoordinator ? "Координатор" : "Потребител"].Value;
+
+    <header class="dash-head">
+        <p class="kicker">@L["Твоят брой"] · @role</p>
+        <h1 id="greet-title">@L["Здравей, {0}", first] <span class="wave" aria-hidden="true">👋</span></h1>
+        <p class="lead">@L["Ето какво можеш да правиш в Praktikum като"] <strong>@role.ToLowerInvariant()</strong>.</p>
+    </header>
 
     <div class="dash">
-        <aside class="dash-side" aria-label="Профил">
-            <section class="card profile-card">
-                <div class="profile-card-cover" aria-hidden="true"></div>
-                <div class="profile-card-body">
-                    <span class="avatar avatar-md" aria-hidden="true">@initial</span>
-                    <h2>@first @last</h2>
-                    <span class="role">@role</span>
-                </div>
-            </section>
-        </aside>
-
         <section class="dash-main" aria-labelledby="greet-title">
-            <div class="card greeting">
-                <div>
-                    <h1 id="greet-title">Здравей, @first <span class="wave" aria-hidden="true">&#128075;</span></h1>
-                    <p>Ето какво можеш да правиш в Praktikum като <strong>@role.ToLowerInvariant()</strong>.</p>
-                </div>
-            </div>
-
-            <h2 class="visually-hidden">Бързи действия</h2>
+            <h2 class="visually-hidden">@L["Бързи действия"]</h2>
             <div class="action-grid">
-                <a class="card card-hover action-card" asp-controller="Positions" asp-action="Index">
-                    <span class="action-icon" aria-hidden="true"><svg class="icon"><use href="#i-briefcase"/></svg></span>
-                    <span><h3>Разгледай позициите</h3><p>Отворените стажантски позиции с търсене и филтър по период.</p></span>
+                <a class="card action-card action-lead" asp-controller="Positions" asp-action="Index">
+                    <span class="kicker">@L["Водещо"]</span>
+                    <h3>@L["Разгледай позициите"]</h3>
+                    <p>@L["Отворените стажантски позиции с търсене и филтър по период."]</p>
+                    <span class="action-more">@L["Към обявите"] →</span>
                 </a>
+                @if (isEmployer)
+                {
+                    <a class="card action-card" asp-controller="EmployerPositions" asp-action="Index">
+                        <span class="kicker">@L["За фирмата"]</span>
+                        <h3>@L["Моите позиции"]</h3>
+                        <p>@L["Създавай, редактирай и затваряй позициите на своята организация."]</p>
+                        <span class="action-more">@L["Управлявай"] →</span>
+                    </a>
+                }
                 <div class="card action-card">
-                    <span class="action-icon" aria-hidden="true"><svg class="icon"><use href="#i-spark"/></svg></span>
-                    <span><h3>Следва</h3><p>Кандидатстване, дневник, задания, оценяване и чат се добавят в следващите етапи.</p></span>
+                    <span class="kicker">@L["Следва"]</span>
+                    <h3>@L["В следващия брой"]</h3>
+                    <p>@L["Кандидатстване, дневник, задания, оценяване и чат се добавят в следващите етапи."]</p>
                 </div>
             </div>
         </section>
 
-        <aside class="dash-side" aria-label="Полезно">
-            <section class="card tip-card is-accent">
-                <h2><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg> Добре е да знаеш</h2>
-                <ul>
-                    <li><strong>Срокове:</strong> работа, предадена след срока, получава с 20% по-малко точки.</li>
-                    <li><strong>Оценка:</strong> стажът се оценява по критерии, а фирмата решава за интервю.</li>
-                    <li><strong>Чат:</strong> разговорите са лични; можеш да докладваш неподходящо съобщение.</li>
-                </ul>
+        <aside class="dash-side" aria-label="@L["Профил"]">
+            <section class="card profile-card">
+                <span class="avatar avatar-md" aria-hidden="true">@initial</span>
+                <div>
+                    <h2>@first @last</h2>
+                    <span class="role">@role</span>
+                </div>
             </section>
             <section class="card tip-card">
-                <h2>Помощ</h2>
+                <h2>@L["Бележки на редакцията"]</h2>
                 <ul>
-                    <li>Менюто горе съдържа най-важните страници; останалите са в падащите менюта.</li>
-                    <li>Размерът на текста и контрастът се сменят от „Достъпност“ в долната част на страницата.</li>
+                    <li><strong>@L["Срокове:"]</strong> @L["работа, предадена след срока, получава с 20% по-малко точки."]</li>
+                    <li><strong>@L["Оценка:"]</strong> @L["стажът се оценява по критерии, а фирмата решава за интервю."]</li>
+                    <li><strong>@L["Чат:"]</strong> @L["разговорите са лични; можеш да докладваш неподходящо съобщение."]</li>
+                    <li><strong>@L["Достъпност:"]</strong> @L["размерът на текста, контрастът и темата се сменят в долната част на страницата."]</li>
                 </ul>
             </section>
         </aside>

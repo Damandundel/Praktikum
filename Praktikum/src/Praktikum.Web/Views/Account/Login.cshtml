@@ -2,58 +2,65 @@
 @using Praktikum.Data.Seeding
 @inject IConfiguration Configuration
 @{
-    ViewData["Title"] = "Вход";
+    ViewData["Title"] = L["Вход"];
     var showDemoAccounts = Configuration.GetValue<bool>("Demo:ShowAccounts");
 }
 
-<section class="card auth-card">
-    <h1>Вход</h1>
+<div class="auth-layout">
+    <partial name="_AuthAside" />
 
-    <form asp-action="Login" method="post" novalidate>
-        <div asp-validation-summary="ModelOnly" class="validation-summary-errors" role="alert"></div>
-        <input type="hidden" asp-for="ReturnUrl" />
+    <div class="auth-column">
+        <section class="card auth-card">
+            <p class="kicker">@L["Добре дошли отново"]</p>
+            <h1>@L["Вход"]</h1>
 
-        <partial name="_LanguagePicker" model="Model.Language" />
+            <form asp-action="Login" method="post" novalidate>
+                <div asp-validation-summary="ModelOnly" class="validation-summary-errors" role="alert"></div>
+                <input type="hidden" asp-for="ReturnUrl" />
 
-        <div class="form-group">
-            <label asp-for="Email"></label>
-            <input asp-for="Email" autocomplete="username" autofocus />
-            <span asp-validation-for="Email" class="text-danger"></span>
-        </div>
+                <partial name="_LanguagePicker" model="Model.Language" />
 
-        <div class="form-group">
-            <label asp-for="Password"></label>
-            <input asp-for="Password" autocomplete="current-password" />
-            <span asp-validation-for="Password" class="text-danger"></span>
-        </div>
+                <div class="form-group">
+                    <label asp-for="Email"></label>
+                    <input asp-for="Email" autocomplete="username" autofocus />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
 
-        <div class="form-check">
-            <input asp-for="RememberMe" type="checkbox" />
-            <label asp-for="RememberMe"></label>
-        </div>
+                <div class="form-group">
+                    <label asp-for="Password"></label>
+                    <input asp-for="Password" autocomplete="current-password" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
 
-        <button type="submit" class="btn btn-primary btn-block">Влез</button>
-    </form>
+                <div class="form-check">
+                    <input asp-for="RememberMe" type="checkbox" />
+                    <label asp-for="RememberMe"></label>
+                </div>
 
-    <p class="card-footer">Нямате профил? <a asp-action="Register">Регистрирайте се като ученик</a></p>
-</section>
+                <button type="submit" class="btn btn-primary btn-block btn-arrow">@L["Влез"]</button>
+            </form>
 
-@if (showDemoAccounts)
-{
-    <section class="demo-box auth-card" aria-labelledby="demo-title">
-        <h2 id="demo-title">Демо акаунти</h2>
-        <p>Изберете роля, за да попълните формата. Данните са измислени и общодостъпни.</p>
-        <div class="demo-list">
-            @foreach (var account in DemoAccounts.All)
-            {
-                <button type="button" class="btn btn-outline btn-small demo-fill"
-                        data-email="@account.Email" data-password="@DemoAccounts.Password">
-                    @account.LastName
-                </button>
-            }
-        </div>
-    </section>
-}
+            <p class="card-footer">@L["Нямате профил?"] <a asp-action="Register">@L["Регистрирайте се като ученик"]</a></p>
+        </section>
+
+        @if (showDemoAccounts)
+        {
+            <section class="demo-box" aria-labelledby="demo-title">
+                <h2 id="demo-title">@L["Демо акаунти"]</h2>
+                <p>@L["Изберете роля, за да попълните формата. Данните са измислени и общодостъпни."]</p>
+                <div class="demo-list">
+                    @foreach (var account in DemoAccounts.All)
+                    {
+                        <button type="button" class="btn btn-outline btn-small demo-fill"
+                                data-email="@account.Email" data-password="@DemoAccounts.Password">
+                            @L[account.LastName]
+                        </button>
+                    }
+                </div>
+            </section>
+        }
+    </div>
+</div>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

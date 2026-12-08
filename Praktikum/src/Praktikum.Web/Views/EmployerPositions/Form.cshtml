@@ -1,10 +1,11 @@
-@model Praktikum.Web.ViewModels.Positions.PositionFormViewModel
+﻿@model Praktikum.Web.ViewModels.Positions.PositionFormViewModel
 @{
     var isEdit = ViewContext.RouteData.Values["action"]?.ToString() == "Edit";
-    ViewData["Title"] = isEdit ? "Редакция на позиция" : "Нова позиция";
+    ViewData["Title"] = isEdit ? L["Редакция на позиция"] : L["Нова позиция"];
 }
 
 <section class="card form-card">
+    <p class="kicker">@L["Обява за стаж"]</p>
     <h1>@ViewData["Title"]</h1>
 
     <form method="post" novalidate>
@@ -26,7 +27,7 @@
             <div class="form-group">
                 <label asp-for="InternshipPeriodId"></label>
                 <select asp-for="InternshipPeriodId">
-                    <option value="0">Изберете период</option>
+                    <option value="0">@L["Изберете период"]</option>
                     @foreach (var period in Model.Periods)
                     {
                         <option value="@period.Id" selected="@(Model.InternshipPeriodId == period.Id)">@period.Name</option>
@@ -42,8 +43,8 @@
         </div>
 
         <div class="form-actions">
-            <button type="submit" class="btn btn-primary">Запази</button>
-            <a class="btn btn-outline" asp-action="Index">Отказ</a>
+            <button type="submit" class="btn btn-primary btn-arrow">@L["Запази"]</button>
+            <a class="btn btn-outline" asp-action="Index">@L["Отказ"]</a>
         </div>
     </form>
 </section>

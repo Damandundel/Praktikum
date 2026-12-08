@@ -1,11 +1,14 @@
-@model Praktikum.Web.Models.ErrorViewModel
+﻿@model Praktikum.Web.Models.ErrorViewModel
 @{
-    ViewData["Title"] = "Страницата не е намерена";
+    ViewData["Title"] = L["Страницата не е намерена"];
 }
 
 <section class="error-page">
-    <p class="error-code">404</p>
-    <h1>Страницата не е намерена</h1>
-    <p>Адресът може да е грешен или страницата да е преместена.</p>
-    <a class="btn btn-primary" asp-controller="Home" asp-action="Index">Към началото</a>
+    <p class="error-code" aria-hidden="true">404</p>
+    <div>
+        <p class="kicker">@L["Поправка"] · 404</p>
+        <h1>@L["Страницата не е намерена"]</h1>
+        <p class="lead">@L["Адресът може да е грешен или страницата да е преместена."]</p>
+        <a class="btn btn-primary btn-arrow" asp-controller="Home" asp-action="Index">@L["Към началото"]</a>
+    </div>
 </section>

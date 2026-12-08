@@ -1,15 +1,18 @@
-@model Praktikum.Web.Models.ErrorViewModel
+﻿@model Praktikum.Web.Models.ErrorViewModel
 @{
-    ViewData["Title"] = "Възникна грешка";
+    ViewData["Title"] = L["Възникна грешка"];
 }
 
 <section class="error-page">
-    <p class="error-code">500</p>
-    <h1>Възникна грешка</h1>
-    <p>Нещо се обърка от наша страна. Опитайте отново след малко.</p>
-    <a class="btn btn-primary" asp-controller="Home" asp-action="Index">Към началото</a>
-    @if (Model.ShowRequestId)
-    {
-        <p class="request-id">Код на заявката: <code>@Model.RequestId</code></p>
-    }
+    <p class="error-code" aria-hidden="true">500</p>
+    <div>
+        <p class="kicker">@L["Поправка"] · 500</p>
+        <h1>@L["Възникна грешка"]</h1>
+        <p class="lead">@L["Нещо се обърка от наша страна. Опитайте отново след малко."]</p>
+        <a class="btn btn-primary btn-arrow" asp-controller="Home" asp-action="Index">@L["Към началото"]</a>
+        @if (Model.ShowRequestId)
+        {
+            <p class="request-id">@L["Код на заявката:"] <code>@Model.RequestId</code></p>
+        }
+    </div>
 </section>
