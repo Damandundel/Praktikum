@@ -87,18 +87,70 @@ function initEffects() {
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
-    // Вълна при натискане на бутон.
-    $(document).on('pointerdown', '.btn', function (event) {
-        if (prefersReducedMotion()) {
-            return;
-        }
-        var rect = this.getBoundingClientRect();
-        var $wave = $('<span class="ripple" aria-hidden="true"></span>').css({
-            left: event.clientX - rect.left,
-            top: event.clientY - rect.top
+    // Поредност на влизане за картите в мрежите (--i се ползва от CSS за забавянето).
+    document.querySelectorAll('.card-grid, .action-grid').forEach(function (grid) {
+        Array.prototype.forEach.call(grid.children, function (child, index) {
+            child.style.setProperty('--i', index);
+            var stamp = child.querySelector('.deadline-stamp');
+            if (stamp) {
+                stamp.style.setProperty('--i', index);
+            }
         });
-        $(this).append($wave);
-        setTimeout(function () { $wave.remove(); }, 650);
+    });
+
+    if (prefersReducedMotion()) {
+        return;
+    }
+
+    // Заглавието на първа страница: всяка дума излиза поотделно.
+    // Обвиват се само текстовите възли; елементите (подчертаване, маркер) остават цели.
+    document.querySelectorAll('.headline').forEach(function (headline) {
+        var index = 0;
+        Array.prototype.slice.call(headline.childNodes).forEach(function (node) {
+            if (node.nodeType === Node.TEXT_NODE) {
+                var parts = node.textContent.split(/(\s+)/);
+                var fragment = document.createDocumentFragment();
+                parts.forEach(function (part) {
+                    if (!part.trim()) {
+                        fragment.appendChild(document.createTextNode(part));
+                        return;
+                    }
+                    var span = document.createElement('span');
+                    span.className = 'word';
+                    span.style.setProperty('--i', index++);
+                    span.textContent = part;
+                    fragment.appendChild(span);
+                });
+                headline.replaceChild(fragment, node);
+            } else if (node.nodeType === Node.ELEMENT_NODE) {
+                node.classList.add('word');
+                node.style.setProperty('--i', index++);
+            }
+        });
+    });
+
+    // Печатът се завърта допълнително според превъртането на страницата.
+    var stamp = document.querySelector('.stamp');
+    if (stamp) {
+        window.addEventListener('scroll', function () {
+            stamp.style.setProperty('--scroll-turn', (window.scrollY / 4) + 'deg');
+        }, { passive: true });
+    }
+
+    // Водещата карта на таблото и обявите се накланят леко към курсора.
+    document.querySelectorAll('.action-lead, .front-index').forEach(function (card) {
+        card.classList.add('tilt');
+        card.addEventListener('pointermove', function (event) {
+            var rect = card.getBoundingClientRect();
+            var x = (event.clientX - rect.left) / rect.width - 0.5;
+            var y = (event.clientY - rect.top) / rect.height - 0.5;
+            card.style.setProperty('--ry', (x * 6) + 'deg');
+            card.style.setProperty('--rx', (-y * 6) + 'deg');
+        });
+        card.addEventListener('pointerleave', function () {
+            card.style.setProperty('--ry', '0deg');
+            card.style.setProperty('--rx', '0deg');
+        });
     });
 
     // Числата в статистиките се "качват" до стойността си.

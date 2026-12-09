@@ -517,7 +517,7 @@ textarea { resize: vertical; min-height: 7rem; }
 @keyframes slide-in { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
 @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
 
-.main-content > * { animation: rise 0.6s var(--ease) both; }
+.main-content > * { animation: rise 0.6s var(--ease) backwards; }
 .main-content > *:nth-child(2) { animation-delay: 0.07s; }
 .main-content > *:nth-child(3) { animation-delay: 0.14s; }
 .main-content > *:nth-child(n+4) { animation-delay: 0.21s; }
@@ -691,3 +691,84 @@ textarea { resize: vertical; min-height: 7rem; }
     .auth-aside { display: block; }
     .article-body { grid-template-columns: 2fr 1fr; }
 }
+
+/* =====================================================================
+   Анимации
+   Всички се изключват при prefers-reduced-motion или от „Без анимации“
+   (общите правила по-горе). Ефектите с JavaScript проверяват същото.
+   ===================================================================== */
+
+/* Плавен преход между страниците (View Transitions API; браузъри без поддръжка го пропускат). */
+@view-transition { navigation: auto; }
+.site-header { view-transition-name: masthead; }
+.site-footer { view-transition-name: colophon; }
+::view-transition-old(root) { animation: 0.25s var(--ease) both page-out; }
+::view-transition-new(root) { animation: 0.45s var(--ease) both page-in; }
+@keyframes page-out { to { opacity: 0; transform: translateY(-8px); } }
+@keyframes page-in { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+:root[data-motion="reduce"] { view-transition-name: none; }
+
+/* Лента за напредъка при превъртане. */
+.scroll-progress { position: fixed; top: 0; left: 0; z-index: 200; width: 100%; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+
+/* Двойната линия под шапката се „отпечатва“ отляво надясно при зареждане. */
+.header-inner { position: relative; border-bottom-color: transparent; }
+.header-inner::after { content: ""; position: absolute; left: 1.25rem; right: 1.25rem; bottom: -3px; height: 3px; border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); transform-origin: left; animation: print-rule 1.1s var(--ease) 0.1s both; }
+@keyframes print-rule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Заглавието се появява дума по дума (думите се обвиват от site.js). */
+.headline .word { display: inline-block; opacity: 0; transform: translateY(0.45em) rotate(2deg); animation: word-in 0.7s var(--ease) both; animation-delay: calc(var(--i, 0) * 70ms + 150ms); }
+@keyframes word-in { to { opacity: 1; transform: none; } }
+
+/* Ръчното подчертаване се рисува след заглавието. */
+.scribble path { stroke-dasharray: 260; stroke-dashoffset: 260; animation: draw 0.9s var(--ease) 0.9s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* Маркерът „минава“ през думата. */
+.headline .marker { background-size: 0% 100%; animation: marker 0.7s var(--ease) 1.4s forwards; }
+@keyframes marker { to { background-size: 100% 100%; } }
+
+/* Печатът се върти бавно; при превъртане site.js добавя още завъртане. */
+.stamp svg { animation: spin 24s linear infinite; }
+.stamp-core { transition: transform 0.5s var(--ease-spring); }
+.stamp:hover .stamp-core { transform: rotate(8deg) scale(1.08); }
+@keyframes spin { to { transform: rotate(360deg); } }
+.stamp { transform: rotate(var(--scroll-turn, 0deg)); transition: transform 0.2s linear; }
+
+/* Бягащата лента се движи безкрайно и спира при посочване. */
+.ticker-track { animation: ticker 32s linear infinite; }
+.ticker:hover .ticker-track { animation-play-state: paused; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+
+/* Появяване при превъртане, с поредност за елементите вътре. */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+.reveal.is-visible { opacity: 1; transform: none; }
+.reveal .steps li, .reveal .feature-card { opacity: 0; transform: translateY(18px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease), background 0.3s var(--ease), color 0.3s; }
+.reveal.is-visible .steps li, .reveal.is-visible .feature-card { opacity: 1; transform: none; }
+.reveal.is-visible :is(.steps li, .feature-card):nth-child(2) { transition-delay: 0.08s, 0.08s, 0s, 0s; }
+.reveal.is-visible :is(.steps li, .feature-card):nth-child(3) { transition-delay: 0.16s, 0.16s, 0s, 0s; }
+.reveal.is-visible :is(.steps li, .feature-card):nth-child(4) { transition-delay: 0.24s, 0.24s, 0s, 0s; }
+.reveal.is-visible :is(.steps li, .feature-card):nth-child(5) { transition-delay: 0.32s, 0.32s, 0s, 0s; }
+.reveal.is-visible :is(.steps li, .feature-card):nth-child(6) { transition-delay: 0.4s, 0.4s, 0s, 0s; }
+
+/* Обявите влизат една след друга, а печатът със срока се „удря“. */
+.card-grid > *, .action-grid > * { animation: rise 0.6s var(--ease) backwards; animation-delay: calc(var(--i, 0) * 60ms); }
+.deadline-stamp { animation: thump 0.5s var(--ease-spring) both; animation-delay: calc(var(--i, 0) * 60ms + 0.45s); }
+@keyframes thump { from { opacity: 0; transform: rotate(-4deg) scale(1.8); } to { opacity: 1; transform: rotate(-4deg) scale(1); } }
+
+/* Махащата ръка на таблото. */
+.wave { animation: wave 2.2s var(--ease) 0.6s 2; }
+@keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(16deg); } 20%, 40% { transform: rotate(-8deg); } }
+
+/* Голямото число на страницата за грешка леко „трепти“, като мастило. */
+.error-code { animation: ink 3.5s ease-in-out infinite alternate; }
+@keyframes ink { from { -webkit-text-stroke-width: 2px; } to { -webkit-text-stroke-width: 3px; letter-spacing: -0.05em; } }
+
+/* Бутоните: стрелката „отскача“, а при натискане бутонът се притиска към хартията. */
+.btn-primary:focus-visible { animation: nudge 0.5s var(--ease-spring); }
+@keyframes nudge { 50% { transform: translate(-3px, -3px); } }
+
+/* Карта с курсор: лек наклон към мишката (стойностите се задават от site.js). */
+.tilt { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.2s var(--ease), box-shadow 0.3s var(--ease); }
+a.action-card.tilt:hover, .front-index.tilt:hover { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate(-4px, -4px); }
