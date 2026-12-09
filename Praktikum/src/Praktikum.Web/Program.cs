@@ -121,12 +121,16 @@ app.UseStaticFiles();
 // Езикът на интерфейса (български, английски или немски) идва от бисквитката с избора на потребителя,
 // а ако няма такава – от езика на браузъра. Културата за числата и датите във формите остава
 // инвариантна, за да се четат еднакво на всеки език.
-app.UseRequestLocalization(new RequestLocalizationOptions
+var localizationOptions = new RequestLocalizationOptions
 {
     DefaultRequestCulture = new RequestCulture(CultureInfo.InvariantCulture, new CultureInfo(Languages.Default)),
     SupportedCultures = new[] { CultureInfo.InvariantCulture },
     SupportedUICultures = Languages.Cultures.ToList(),
-});
+};
+
+// Изборът във формата за вход/регистрация има предимство пред бисквитката и езика на браузъра.
+localizationOptions.RequestCultureProviders.Insert(0, new FormLanguageRequestCultureProvider());
+app.UseRequestLocalization(localizationOptions);
 
 app.UseRouting();
 

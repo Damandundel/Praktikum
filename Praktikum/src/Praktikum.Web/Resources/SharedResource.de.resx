@@ -4,9 +4,231 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Praktikum - начало" xml:space="preserve"><value>Praktikum - Startseite</value></data>
+  <data name="Praktikum - платформа за ученически стажове: профили, позиции, задания, оценяване и чат." xml:space="preserve"><value>Praktikum - eine Plattform für Schülerpraktika: Profile, Stellen, Aufgaben, Bewertung und Chat.</value></data>
+  <data name="Praktikum съхранява само данните, нужни за провеждането на практиката: име, клас, имейл и информация за кандидатури, дневник и оценки." xml:space="preserve"><value>Praktikum speichert nur die Daten, die für das Praktikum nötig sind: Name, Klasse, E-Mail sowie Angaben zu Bewerbungen, Tagebuch und Noten.</value></data>
+  <data name="{0} от {1}" xml:space="preserve"><value>{0} von {1}</value></data>
+  <data name="Администратор" xml:space="preserve"><value>Administrator</value></data>
+  <data name="Адресът може да е грешен или страницата да е преместена." xml:space="preserve"><value>Die Adresse ist möglicherweise falsch oder die Seite wurde verschoben.</value></data>
+  <data name="Аз" xml:space="preserve"><value>Ich</value></data>
+  <data name="Без анимации" xml:space="preserve"><value>Keine Animationen</value></data>
+  <data name="Безопасност" xml:space="preserve"><value>Sicherheit</value></data>
+  <data name="Бележки на редакцията" xml:space="preserve"><value>Anmerkungen der Redaktion</value></data>
+  <data name="Брой 01 · Ученически стажове" xml:space="preserve"><value>Ausgabe 01 · Schülerpraktika</value></data>
+  <data name="Брой места" xml:space="preserve"><value>Anzahl der Plätze</value></data>
+  <data name="Бързи действия" xml:space="preserve"><value>Schnellzugriff</value></data>
+  <data name="В следващия брой" xml:space="preserve"><value>In der nächsten Ausgabe</value></data>
+  <data name="В този брой" xml:space="preserve"><value>In dieser Ausgabe</value></data>
+  <data name="Вече има регистриран потребител с този имейл." xml:space="preserve"><value>Mit dieser E-Mail-Adresse ist bereits ein Benutzer registriert.</value></data>
+  <data name="Вече имате профил?" xml:space="preserve"><value>Sie haben bereits ein Konto?</value></data>
+  <data name="Виж повече" xml:space="preserve"><value>Mehr lesen</value></data>
+  <data name="Висок контраст" xml:space="preserve"><value>Hoher Kontrast</value></data>
+  <data name="Влез" xml:space="preserve"><value>Anmelden</value></data>
+  <data name="Влезте" xml:space="preserve"><value>Melden Sie sich an</value></data>
+  <data name="Водещо" xml:space="preserve"><value>Aufmacher</value></data>
+  <data name="Връзки" xml:space="preserve"><value>Links</value></data>
+  <data name="Всички данни в демо версията са измислени." xml:space="preserve"><value>Alle Daten in der Demoversion sind erfunden.</value></data>
+  <data name="Всички периоди" xml:space="preserve"><value>Alle Zeiträume</value></data>
+  <data name="Всяка роля вижда само това, което ѝ трябва." xml:space="preserve"><value>Jede Rolle sieht nur, was sie braucht.</value></data>
   <data name="Вход" xml:space="preserve"><value>Anmelden</value></data>
+  <data name="Въведете валиден имейл адрес." xml:space="preserve"><value>Geben Sie eine gültige E-Mail-Adresse ein.</value></data>
+  <data name="Въведете клас във формат като 12А." xml:space="preserve"><value>Geben Sie eine Klasse im Format 12A ein.</value></data>
+  <data name="Възникна грешка" xml:space="preserve"><value>Ein Fehler ist aufgetreten</value></data>
+  <data name="Възникна неочаквана грешка." xml:space="preserve"><value>Ein unerwarteter Fehler ist aufgetreten.</value></data>
   <data name="Грешен имейл или парола." xml:space="preserve"><value>Falsche E-Mail-Adresse oder falsches Passwort.</value></data>
+  <data name="Давате уроци и задания, потвърждавате дневника и оценявате работата с ясни критерии." xml:space="preserve"><value>Sie geben Lektionen und Aufgaben, bestätigen das Tagebuch und bewerten die Arbeit nach klaren Kriterien.</value></data>
+  <data name="Действия" xml:space="preserve"><value>Aktionen</value></data>
+  <data name="Демо акаунти" xml:space="preserve"><value>Demo-Konten</value></data>
+  <data name="Демо версията съдържа единствено измислени данни." xml:space="preserve"><value>Die Demoversion enthält ausschließlich erfundene Daten.</value></data>
+  <data name="Дипломен проект" xml:space="preserve"><value>Abschlussprojekt</value></data>
+  <data name="Дипломен проект на ЧПГДН „СофтУни Будител“." xml:space="preserve"><value>Ein Abschlussprojekt der privaten Berufsschule „SoftUni Buditel“.</value></data>
+  <data name="Добави училище, образование, предишни стажове и постижения. Свържи се с други ученици и фирми." xml:space="preserve"><value>Füge Schule, Ausbildung, frühere Praktika und Erfolge hinzu. Vernetze dich mit anderen Schülern und Firmen.</value></data>
+  <data name="Добре дошли отново" xml:space="preserve"><value>Willkommen zurück</value></data>
+  <data name="Достъпност" xml:space="preserve"><value>Barrierefreiheit</value></data>
+  <data name="Достъпност:" xml:space="preserve"><value>Barrierefreiheit:</value></data>
   <data name="Държава и език" xml:space="preserve"><value>Land und Sprache</value></data>
   <data name="Език" xml:space="preserve"><value>Sprache</value></data>
+  <data name="Ето какво можеш да правиш в Praktikum като" xml:space="preserve"><value>Das kannst du in Praktikum tun als</value></data>
+  <data name="За кого е Praktikum" xml:space="preserve"><value>Für wen ist Praktikum</value></data>
+  <data name="За организацията" xml:space="preserve"><value>Über die Organisation</value></data>
+  <data name="За фирмата" xml:space="preserve"><value>Für Firmen</value></data>
+  <data name="Заглавие" xml:space="preserve"><value>Titel</value></data>
+  <data name="Заглавие или организация" xml:space="preserve"><value>Titel oder Organisation</value></data>
+  <data name="Заглавието е задължително." xml:space="preserve"><value>Der Titel ist erforderlich.</value></data>
+  <data name="Заглавието трябва да е между {2} и {1} символа." xml:space="preserve"><value>Der Titel muss zwischen {2} und {1} Zeichen lang sein.</value></data>
+  <data name="Задания" xml:space="preserve"><value>Aufgaben</value></data>
+  <data name="Запази" xml:space="preserve"><value>Speichern</value></data>
+  <data name="Запомни ме" xml:space="preserve"><value>Angemeldet bleiben</value></data>
+  <data name="Започни сега" xml:space="preserve"><value>Jetzt starten</value></data>
+  <data name="Затворена" xml:space="preserve"><value>Geschlossen</value></data>
+  <data name="Затвори" xml:space="preserve"><value>Schließen</value></data>
+  <data name="Заявката не може да бъде обработена. Презаредете страницата и опитайте отново." xml:space="preserve"><value>Die Anfrage konnte nicht verarbeitet werden. Laden Sie die Seite neu und versuchen Sie es erneut.</value></data>
+  <data name="Здравей, {0}" xml:space="preserve"><value>Hallo, {0}</value></data>
+  <data name="Изберете период" xml:space="preserve"><value>Zeitraum wählen</value></data>
+  <data name="Изберете период." xml:space="preserve"><value>Wählen Sie einen Zeitraum.</value></data>
+  <data name="Изберете роля, за да попълните формата. Данните са измислени и общодостъпни." xml:space="preserve"><value>Wählen Sie eine Rolle, um das Formular auszufüllen. Die Daten sind erfunden und öffentlich.</value></data>
+  <data name="Изборът на език се пази в отделна бисквитка и не съдържа лични данни." xml:space="preserve"><value>Die Sprachauswahl wird in einem eigenen Cookie gespeichert und enthält keine personenbezogenen Daten.</value></data>
+  <data name="Избраният период не съществува или не е активен." xml:space="preserve"><value>Der gewählte Zeitraum existiert nicht oder ist nicht aktiv.</value></data>
+  <data name="Издание за ученици, фирми и училища" xml:space="preserve"><value>Eine Ausgabe für Schüler, Firmen und Schulen</value></data>
+  <data name="Изтрий" xml:space="preserve"><value>Löschen</value></data>
+  <data name="Изход" xml:space="preserve"><value>Abmelden</value></data>
+  <data name="Изчисти" xml:space="preserve"><value>Zurücksetzen</value></data>
+  <data name="Име" xml:space="preserve"><value>Vorname</value></data>
+  <data name="Имейл" xml:space="preserve"><value>E-Mail</value></data>
+  <data name="Имейлът е задължителен." xml:space="preserve"><value>Die E-Mail-Adresse ist erforderlich.</value></data>
+  <data name="Имейлът е твърде дълъг." xml:space="preserve"><value>Die E-Mail-Adresse ist zu lang.</value></data>
+  <data name="Името е задължително." xml:space="preserve"><value>Der Vorname ist erforderlich.</value></data>
+  <data name="Името трябва да е между {2} и {1} символа." xml:space="preserve"><value>Der Vorname muss zwischen {2} und {1} Zeichen lang sein.</value></data>
+  <data name="Интервю" xml:space="preserve"><value>Vorstellungsgespräch</value></data>
+  <data name="Как работи" xml:space="preserve"><value>So funktioniert es</value></data>
+  <data name="Кандидатствай" xml:space="preserve"><value>Bewirb dich</value></data>
+  <data name="Кандидатстване, дневник, задания, оценяване и чат се добавят в следващите етапи." xml:space="preserve"><value>Bewerbungen, Tagebuch, Aufgaben, Bewertung und Chat kommen in den nächsten Etappen hinzu.</value></data>
+  <data name="Кандидатура" xml:space="preserve"><value>Bewerbung</value></data>
+  <data name="Кандидатури" xml:space="preserve"><value>Bewerbungen</value></data>
+  <data name="Капацитетът е задължителен." xml:space="preserve"><value>Die Kapazität ist erforderlich.</value></data>
+  <data name="Капацитетът не може да е под броя на одобрените ученици ({0})." xml:space="preserve"><value>Die Kapazität darf nicht unter der Zahl der angenommenen Schüler ({0}) liegen.</value></data>
+  <data name="Капацитетът трябва да е между {1} и {2} ученици." xml:space="preserve"><value>Die Kapazität muss zwischen {1} und {2} Schülern liegen.</value></data>
+  <data name="Клас" xml:space="preserve"><value>Klasse</value></data>
+  <data name="Класът е задължителен." xml:space="preserve"><value>Die Klasse ist erforderlich.</value></data>
+  <data name="Класът е твърде дълъг." xml:space="preserve"><value>Die Klasse ist zu lang.</value></data>
+  <data name="Код на заявката:" xml:space="preserve"><value>Anfragecode:</value></data>
+  <data name="Координатор" xml:space="preserve"><value>Koordinator</value></data>
+  <data name="Към началото" xml:space="preserve"><value>Zur Startseite</value></data>
+  <data name="Към обявите" xml:space="preserve"><value>Zu den Anzeigen</value></data>
+  <data name="Към съдържанието" xml:space="preserve"><value>Zum Inhalt springen</value></data>
+  <data name="Лични разговори между ученик и фирма още преди стажа. Всеки разговор може да бъде докладван." xml:space="preserve"><value>Private Gespräche zwischen Schüler und Firma schon vor dem Praktikum. Jedes Gespräch kann gemeldet werden.</value></data>
+  <data name="Места" xml:space="preserve"><value>Plätze</value></data>
+  <data name="Моите позиции" xml:space="preserve"><value>Meine Stellen</value></data>
+  <data name="Най-голям текст" xml:space="preserve"><value>Größter Text</value></data>
+  <data name="Намерени обяви: {0}" xml:space="preserve"><value>Gefundene Anzeigen: {0}</value></data>
+  <data name="Намираш практика, водиш дневник, предаваш задания и виждаш оценките си на едно място." xml:space="preserve"><value>Finde ein Praktikum, führe ein Tagebuch, gib Aufgaben ab und sieh deine Noten an einem Ort.</value></data>
+  <data name="Наставник" xml:space="preserve"><value>Mentor</value></data>
+  <data name="Наставникът те оценява, а фирмата решава дали да те покани на интервю." xml:space="preserve"><value>Dein Mentor bewertet dich, und die Firma entscheidet, ob sie dich zum Vorstellungsgespräch einlädt.</value></data>
+  <data name="Наставници" xml:space="preserve"><value>Mentoren</value></data>
+  <data name="Настройте как се показва сайтът. Изборът се запомня в този браузър." xml:space="preserve"><value>Passen Sie die Darstellung der Seite an. Die Auswahl wird in diesem Browser gespeichert.</value></data>
+  <data name="Начало" xml:space="preserve"><value>Start</value></data>
+  <data name="Невалидна заявка" xml:space="preserve"><value>Ungültige Anfrage</value></data>
+  <data name="Нещо се обърка от наша страна. Опитайте отново след малко." xml:space="preserve"><value>Bei uns ist etwas schiefgelaufen. Versuchen Sie es gleich noch einmal.</value></data>
+  <data name="Нов абонамент" xml:space="preserve"><value>Neues Abonnement</value></data>
+  <data name="Нова позиция" xml:space="preserve"><value>Neue Stelle</value></data>
+  <data name="Нормален размер на текста" xml:space="preserve"><value>Normale Textgröße</value></data>
+  <data name="Няма позиции, отговарящи на търсенето." xml:space="preserve"><value>Keine Stellen entsprechen Ihrer Suche.</value></data>
+  <data name="Нямате достъп" xml:space="preserve"><value>Kein Zugriff</value></data>
+  <data name="Нямате достъп до тази страница" xml:space="preserve"><value>Sie haben keinen Zugriff auf diese Seite</value></data>
+  <data name="Нямате профил?" xml:space="preserve"><value>Noch kein Konto?</value></data>
+  <data name="Обява за стаж" xml:space="preserve"><value>Praktikumsanzeige</value></data>
+  <data name="Описание" xml:space="preserve"><value>Beschreibung</value></data>
+  <data name="Описанието е задължително." xml:space="preserve"><value>Die Beschreibung ist erforderlich.</value></data>
+  <data name="Описанието трябва да е между {2} и {1} символа." xml:space="preserve"><value>Die Beschreibung muss zwischen {2} und {1} Zeichen lang sein.</value></data>
+  <data name="Основна навигация" xml:space="preserve"><value>Hauptnavigation</value></data>
+  <data name="Отворена" xml:space="preserve"><value>Offen</value></data>
+  <data name="Отворените стажантски позиции с търсене и филтър по период." xml:space="preserve"><value>Offene Praktikumsstellen mit Suche und Filter nach Zeitraum.</value></data>
+  <data name="Отвори" xml:space="preserve"><value>Öffnen</value></data>
+  <data name="Отвори менюто" xml:space="preserve"><value>Menü öffnen</value></data>
+  <data name="Отказ" xml:space="preserve"><value>Abbrechen</value></data>
+  <data name="Оценка" xml:space="preserve"><value>Bewertung</value></data>
+  <data name="Оценка и покана за интервю" xml:space="preserve"><value>Bewertung und Einladung zum Vorstellungsgespräch</value></data>
+  <data name="Оценка:" xml:space="preserve"><value>Bewertung:</value></data>
+  <data name="Още нямате публикувани позиции." xml:space="preserve"><value>Sie haben noch keine Stellen veröffentlicht.</value></data>
+  <data name="Парола" xml:space="preserve"><value>Passwort</value></data>
+  <data name="Паролата е задължителна." xml:space="preserve"><value>Das Passwort ist erforderlich.</value></data>
+  <data name="Паролата трябва да е поне {0} символа." xml:space="preserve"><value>Das Passwort muss mindestens {0} Zeichen lang sein.</value></data>
+  <data name="Паролата трябва да е поне {2} символа." xml:space="preserve"><value>Das Passwort muss mindestens {2} Zeichen lang sein.</value></data>
+  <data name="Паролата трябва да съдържа поне {0} различни символа." xml:space="preserve"><value>Das Passwort muss mindestens {0} verschiedene Zeichen enthalten.</value></data>
+  <data name="Паролата трябва да съдържа поне един специален символ (например # или !)." xml:space="preserve"><value>Das Passwort muss mindestens ein Sonderzeichen enthalten (zum Beispiel # oder !).</value></data>
+  <data name="Паролата трябва да съдържа поне една главна буква." xml:space="preserve"><value>Das Passwort muss mindestens einen Großbuchstaben enthalten.</value></data>
+  <data name="Паролата трябва да съдържа поне една малка буква." xml:space="preserve"><value>Das Passwort muss mindestens einen Kleinbuchstaben enthalten.</value></data>
+  <data name="Паролата трябва да съдържа поне една цифра." xml:space="preserve"><value>Das Passwort muss mindestens eine Ziffer enthalten.</value></data>
+  <data name="Паролите не съвпадат." xml:space="preserve"><value>Die Passwörter stimmen nicht überein.</value></data>
+  <data name="Паролите са защитени, а файловете и разговорите са достъпни само за участниците в тях." xml:space="preserve"><value>Passwörter sind geschützt, und Dateien und Gespräche sind nur für die Beteiligten zugänglich.</value></data>
+  <data name="Паролите се пазят само като необратими хешове. Сесията се поддържа със защитена бисквитка." xml:space="preserve"><value>Passwörter werden nur als nicht umkehrbare Hashes gespeichert. Die Sitzung nutzt ein sicheres Cookie.</value></data>
+  <data name="Период" xml:space="preserve"><value>Zeitraum</value></data>
+  <data name="Период на практиката" xml:space="preserve"><value>Praktikumszeitraum</value></data>
+  <data name="Периодът не може да се променя, след като има подадени кандидатури." xml:space="preserve"><value>Der Zeitraum kann nicht mehr geändert werden, sobald Bewerbungen eingegangen sind.</value></data>
+  <data name="Платформа за ученически стажове: профил, кандидатстване, задания, оценка и предложение за интервю." xml:space="preserve"><value>Eine Plattform für Schülerpraktika: Profil, Bewerbung, Aufgaben, Bewertung und Einladung zum Vorstellungsgespräch.</value></data>
+  <data name="По-голям текст" xml:space="preserve"><value>Größerer Text</value></data>
+  <data name="Поверителност" xml:space="preserve"><value>Datenschutz</value></data>
+  <data name="Позиции" xml:space="preserve"><value>Stellen</value></data>
+  <data name="Позиции, за които в момента може да се кандидатства." xml:space="preserve"><value>Stellen, auf die man sich derzeit bewerben kann.</value></data>
+  <data name="Позиция с подадени кандидатури не може да се изтрие. Затворете я за нови кандидатури." xml:space="preserve"><value>Eine Stelle mit Bewerbungen kann nicht gelöscht werden. Schließen Sie sie stattdessen für neue Bewerbungen.</value></data>
+  <data name="Позицията е затворена за нови кандидатури." xml:space="preserve"><value>Die Stelle ist für neue Bewerbungen geschlossen.</value></data>
+  <data name="Позицията е изтрита." xml:space="preserve"><value>Die Stelle wurde gelöscht.</value></data>
+  <data name="Позицията е отворена за кандидатури." xml:space="preserve"><value>Die Stelle ist für Bewerbungen geöffnet.</value></data>
+  <data name="Позицията е създадена." xml:space="preserve"><value>Die Stelle wurde erstellt.</value></data>
+  <data name="Позицията не е намерена." xml:space="preserve"><value>Die Stelle wurde nicht gefunden.</value></data>
+  <data name="Получаваш наставник, уроци и задания със срокове. Предаването в срок носи пълните точки." xml:space="preserve"><value>Du bekommst einen Mentor, Lektionen und Aufgaben mit Fristen. Pünktliche Abgabe bringt die volle Punktzahl.</value></data>
+  <data name="Получи оценка" xml:space="preserve"><value>Werde bewertet</value></data>
+  <data name="Поправка" xml:space="preserve"><value>Berichtigung</value></data>
+  <data name="Потвърдете паролата." xml:space="preserve"><value>Bestätigen Sie das Passwort.</value></data>
+  <data name="Потвърждение на паролата" xml:space="preserve"><value>Passwort bestätigen</value></data>
+  <data name="Потребител" xml:space="preserve"><value>Benutzer</value></data>
+  <data name="Правилото за сроковете" xml:space="preserve"><value>Die Fristenregel</value></data>
+  <data name="Предаденото в срок носи пълните точки. След срока – с 20% по-малко." xml:space="preserve"><value>Pünktlich Abgegebenes bringt die volle Punktzahl. Nach der Frist – 20 % weniger.</value></data>
+  <data name="Промените са запазени." xml:space="preserve"><value>Die Änderungen wurden gespeichert.</value></data>
+  <data name="Профил" xml:space="preserve"><value>Profil</value></data>
+  <data name="Профил и CV" xml:space="preserve"><value>Profil und Lebenslauf</value></data>
+  <data name="Профил с CV и предишен опит" xml:space="preserve"><value>Ein Profil mit Lebenslauf und Erfahrung</value></data>
+  <data name="Профили на работодатели, наставници и координатори се създават от администратор." xml:space="preserve"><value>Konten für Arbeitgeber, Mentoren und Koordinatoren werden von einem Administrator angelegt.</value></data>
+  <data name="Профилът ви няма нужните права. Ако смятате, че това е грешка, свържете се с координатора." xml:space="preserve"><value>Ihr Konto hat nicht die nötigen Rechte. Wenn Sie das für einen Fehler halten, wenden Sie sich an den Koordinator.</value></data>
   <data name="Профилът е временно заключен след няколко неуспешни опита. Опитайте отново след 5 минути." xml:space="preserve"><value>Ihr Konto ist nach mehreren Fehlversuchen vorübergehend gesperrt. Versuchen Sie es in 5 Minuten erneut.</value></data>
+  <data name="Публикувате позиции, избирате стажанти, назначавате наставник и каните най-добрите на интервю." xml:space="preserve"><value>Sie veröffentlichen Stellen, wählen Praktikanten aus, bestimmen einen Mentor und laden die Besten zum Gespräch ein.</value></data>
+  <data name="Първата ти работа" xml:space="preserve"><value>Dein erster Job</value></data>
+  <data name="Път" xml:space="preserve"><value>Navigationspfad</value></data>
+  <data name="Работодател" xml:space="preserve"><value>Arbeitgeber</value></data>
+  <data name="Разгледай позициите" xml:space="preserve"><value>Stellen ansehen</value></data>
+  <data name="Разгледай позициите, попитай фирмата в чата и изпрати кандидатура с мотивационно писмо." xml:space="preserve"><value>Sieh dir die Stellen an, frag die Firma im Chat und schick eine Bewerbung mit Anschreiben.</value></data>
+  <data name="Раздел · За фирмата" xml:space="preserve"><value>Rubrik · Für Firmen</value></data>
+  <data name="Раздел · Обяви" xml:space="preserve"><value>Rubrik · Anzeigen</value></data>
+  <data name="Раздел · Правила" xml:space="preserve"><value>Rubrik · Regeln</value></data>
+  <data name="Регистрация" xml:space="preserve"><value>Registrieren</value></data>
+  <data name="Регистрация на ученик" xml:space="preserve"><value>Registrierung als Schüler</value></data>
+  <data name="Регистрирай се" xml:space="preserve"><value>Registrieren</value></data>
+  <data name="Регистрирайте се като ученик" xml:space="preserve"><value>Als Schüler registrieren</value></data>
+  <data name="Редакция" xml:space="preserve"><value>Bearbeiten</value></data>
+  <data name="Редакция на позиция" xml:space="preserve"><value>Stelle bearbeiten</value></data>
+  <data name="Светла тема" xml:space="preserve"><value>Helles Design</value></data>
+  <data name="Свободни места" xml:space="preserve"><value>Freie Plätze</value></data>
+  <data name="Сигурни ли сте, че искате да изтриете позицията?" xml:space="preserve"><value>Möchten Sie die Stelle wirklich löschen?</value></data>
+  <data name="Система за управление на ученически стажове: създай профил като в LinkedIn, кандидатствай за позиция, работи по задания като в Classroom и получи шанс за интервю." xml:space="preserve"><value>Ein System zur Verwaltung von Schülerpraktika: Erstelle ein Profil wie auf LinkedIn, bewirb dich auf eine Stelle, arbeite an Aufgaben wie in Classroom und erhalte die Chance auf ein Vorstellungsgespräch.</value></data>
+  <data name="Следва" xml:space="preserve"><value>Demnächst</value></data>
+  <data name="Срок" xml:space="preserve"><value>Frist</value></data>
+  <data name="Срок за кандидатстване" xml:space="preserve"><value>Bewerbungsfrist</value></data>
+  <data name="Срокове:" xml:space="preserve"><value>Fristen:</value></data>
+  <data name="Стаж с наставник, уроци и задания" xml:space="preserve"><value>Ein Praktikum mit Mentor, Lektionen und Aufgaben</value></data>
+  <data name="Стажантски позиции" xml:space="preserve"><value>Praktikumsstellen</value></data>
+  <data name="Стажове, задания и кариера на едно място" xml:space="preserve"><value>Praktika, Aufgaben und Karriere an einem Ort</value></data>
+  <data name="Стажувай" xml:space="preserve"><value>Mach dein Praktikum</value></data>
+  <data name="Статус" xml:space="preserve"><value>Status</value></data>
+  <data name="Страницата не е намерена" xml:space="preserve"><value>Seite nicht gefunden</value></data>
+  <data name="Създавай, редактирай и затваряй позициите на своята организация." xml:space="preserve"><value>Erstelle, bearbeite und schließe die Stellen deiner Organisation.</value></data>
+  <data name="Създай профил" xml:space="preserve"><value>Profil erstellen</value></data>
+  <data name="Твоят брой" xml:space="preserve"><value>Deine Ausgabe</value></data>
+  <data name="Тъмна тема" xml:space="preserve"><value>Dunkles Design</value></data>
+  <data name="Търсене" xml:space="preserve"><value>Suche</value></data>
+  <data name="Търси" xml:space="preserve"><value>Suchen</value></data>
+  <data name="Управлявай" xml:space="preserve"><value>Verwalten</value></data>
+  <data name="Уроци" xml:space="preserve"><value>Lektionen</value></data>
+  <data name="Ученик" xml:space="preserve"><value>Schüler</value></data>
+  <data name="Ученици" xml:space="preserve"><value>Schüler</value></data>
+  <data name="Училища" xml:space="preserve"><value>Schulen</value></data>
+  <data name="Учителят следи работата на учениците си и гарантира, че стажът е полезен и безопасен." xml:space="preserve"><value>Die Lehrkraft verfolgt die Arbeit ihrer Schüler und sorgt dafür, dass das Praktikum sinnvoll und sicher ist.</value></data>
+  <data name="Фамилия" xml:space="preserve"><value>Nachname</value></data>
+  <data name="Фамилията е задължителна." xml:space="preserve"><value>Der Nachname ist erforderlich.</value></data>
+  <data name="Фамилията трябва да е между {2} и {1} символа." xml:space="preserve"><value>Der Nachname muss zwischen {2} und {1} Zeichen lang sein.</value></data>
+  <data name="Фирми" xml:space="preserve"><value>Firmen</value></data>
+  <data name="Чат" xml:space="preserve"><value>Chat</value></data>
+  <data name="Чат:" xml:space="preserve"><value>Chat:</value></data>
+  <data name="Четири стъпки от профила до интервюто." xml:space="preserve"><value>Vier Schritte vom Profil bis zum Vorstellungsgespräch.</value></data>
+  <data name="Шрифтовете се зареждат от самия сайт, а не от външни услуги." xml:space="preserve"><value>Schriftarten werden von der Seite selbst geladen, nicht von externen Diensten.</value></data>
+  <data name="в" xml:space="preserve"><value>in der</value></data>
+  <data name="започва" xml:space="preserve"><value>beginnt</value></data>
+  <data name="започва в училище." xml:space="preserve"><value>beginnt in der Schule.</value></data>
+  <data name="например 12А" xml:space="preserve"><value>zum Beispiel 12A</value></data>
+  <data name="работа, предадена след срока, получава с 20% по-малко точки." xml:space="preserve"><value>Arbeiten, die nach der Frist abgegeben werden, erhalten 20 % weniger Punkte.</value></data>
+  <data name="разговорите са лични; можеш да докладваш неподходящо съобщение." xml:space="preserve"><value>Gespräche sind privat; unangemessene Nachrichten kannst du melden.</value></data>
+  <data name="размерът на текста, контрастът и темата се сменят в долната част на страницата." xml:space="preserve"><value>Textgröße, Kontrast und Design lassen sich unten auf der Seite ändern.</value></data>
+  <data name="стажът се оценява по критерии, а фирмата решава за интервю." xml:space="preserve"><value>das Praktikum wird nach Kriterien bewertet, und die Firma entscheidet über ein Gespräch.</value></data>
+  <data name="училище" xml:space="preserve"><value>Schule</value></data>
+  <data name="— Правилото за сроковете" xml:space="preserve"><value>— Die Fristenregel</value></data>
+  <data name="„Най-добрият начин да научиш професия е да я опиташ.“" xml:space="preserve"><value>„Der beste Weg, einen Beruf zu lernen, ist, ihn auszuprobieren.“</value></data>
 </root>

@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
-using System.Globalization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
 using Praktikum.Common;
@@ -151,18 +150,15 @@ public class AccountController : Controller
     }
 
     /// <summary>
-    /// Езикът, избран във формата за вход или регистрация: запомня се за следващите страници
-    /// и се прилага веднага, за да е на този език и евентуалното съобщение за грешка.
+    /// Езикът, избран във формата за вход или регистрация, се запомня за следващите страници.
+    /// За текущата заявка вече е приложен от FormLanguageRequestCultureProvider.
     /// </summary>
     private void ApplyLanguage(string? language)
     {
-        if (!Languages.IsSupported(language))
+        if (Languages.IsSupported(language))
         {
-            return;
+            Languages.Remember(Response, language!);
         }
-
-        Languages.Remember(Response, language!);
-        CultureInfo.CurrentUICulture = new CultureInfo(language!);
     }
 
     /// <summary>Пренасочва само към адреси в нашия сайт (защита от open redirect).</summary>
