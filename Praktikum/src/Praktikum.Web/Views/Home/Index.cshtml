@@ -41,8 +41,8 @@
         </aside>
     </section>
 
-    <div class="ticker" aria-hidden="true">
-        <div class="ticker-track">
+    <div class="ticker">
+        <div class="ticker-track" aria-hidden="true">
             @for (var copy = 0; copy < 2; copy++)
             {
                 foreach (var word in tickerWords)
@@ -51,6 +51,7 @@
                 }
             }
         </div>
+        <input type="checkbox" class="ticker-pause" aria-label="@L["Пауза на бягащата лента"]" />
     </div>
 
     <section class="reveal" aria-labelledby="how-title">
@@ -83,7 +84,7 @@
             <h2 id="who-title"><span class="section-num">02</span>@L["За кого е Praktikum"]</h2>
             <p>@L["Всяка роля вижда само това, което ѝ трябва."]</p>
         </div>
-        <div class="feature-grid">
+        <div class="feature-grid" role="group" aria-labelledby="who-title">
             <article class="feature-card">
                 <span class="feature-icon" aria-hidden="true"><svg class="icon"><use href="#i-book"/></svg></span>
                 <h3>@L["Ученици"]</h3>
@@ -115,6 +116,7 @@
                 <p>@L["Паролите са защитени, а файловете и разговорите са достъпни само за участниците в тях."]</p>
             </article>
         </div>
+        <div class="feature-progress" aria-hidden="true"></div>
     </section>
 
     <section class="pullquote reveal" aria-labelledby="rule-title">
@@ -140,7 +142,7 @@ else
 
     <header class="dash-head">
         <p class="kicker">@L["Твоят брой"] · @role</p>
-        <h1 id="greet-title">@L["Здравей, {0}", first] <span class="wave" aria-hidden="true">👋</span></h1>
+        <h1 id="greet-title">@L["Здравей, {0}", first] <span aria-hidden="true">👋</span></h1>
         <p class="lead">@L["Ето какво можеш да правиш в Praktikum като"] <strong>@role.ToLowerInvariant()</strong>.</p>
     </header>
 

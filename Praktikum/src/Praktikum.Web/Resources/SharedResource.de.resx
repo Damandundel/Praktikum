@@ -142,6 +142,7 @@
   <data name="Паролите не съвпадат." xml:space="preserve"><value>Die Passwörter stimmen nicht überein.</value></data>
   <data name="Паролите са защитени, а файловете и разговорите са достъпни само за участниците в тях." xml:space="preserve"><value>Passwörter sind geschützt, und Dateien und Gespräche sind nur für die Beteiligten zugänglich.</value></data>
   <data name="Паролите се пазят само като необратими хешове. Сесията се поддържа със защитена бисквитка." xml:space="preserve"><value>Passwörter werden nur als nicht umkehrbare Hashes gespeichert. Die Sitzung nutzt ein sicheres Cookie.</value></data>
+  <data name="Пауза на бягащата лента" xml:space="preserve"><value>Laufband anhalten</value></data>
   <data name="Период" xml:space="preserve"><value>Zeitraum</value></data>
   <data name="Период на практиката" xml:space="preserve"><value>Praktikumszeitraum</value></data>
   <data name="Периодът не може да се променя, след като има подадени кандидатури." xml:space="preserve"><value>Der Zeitraum kann nicht mehr geändert werden, sobald Bewerbungen eingegangen sind.</value></data>
@@ -163,7 +164,7 @@
   <data name="Потвърждение на паролата" xml:space="preserve"><value>Passwort bestätigen</value></data>
   <data name="Потребител" xml:space="preserve"><value>Benutzer</value></data>
   <data name="Правилото за сроковете" xml:space="preserve"><value>Die Fristenregel</value></data>
-  <data name="Предаденото в срок носи пълните точки. След срока – с 20% по-малко." xml:space="preserve"><value>Pünktlich Abgegebenes bringt die volle Punktzahl. Nach der Frist – 20 % weniger.</value></data>
+  <data name="Предаденото в срок носи пълните точки. След срока – с 20% по-малко." xml:space="preserve"><value>Pünktlich Abgegebenes bringt die volle Punktzahl. Nach der Frist – 20 % weniger.</value></data>
   <data name="Промените са запазени." xml:space="preserve"><value>Die Änderungen wurden gespeichert.</value></data>
   <data name="Профил" xml:space="preserve"><value>Profil</value></data>
   <data name="Профил и CV" xml:space="preserve"><value>Profil und Lebenslauf</value></data>
@@ -224,7 +225,7 @@
   <data name="започва" xml:space="preserve"><value>beginnt</value></data>
   <data name="започва в училище." xml:space="preserve"><value>beginnt in der Schule.</value></data>
   <data name="например 12А" xml:space="preserve"><value>zum Beispiel 12A</value></data>
-  <data name="работа, предадена след срока, получава с 20% по-малко точки." xml:space="preserve"><value>Arbeiten, die nach der Frist abgegeben werden, erhalten 20 % weniger Punkte.</value></data>
+  <data name="работа, предадена след срока, получава с 20% по-малко точки." xml:space="preserve"><value>Arbeiten, die nach der Frist abgegeben werden, erhalten 20 % weniger Punkte.</value></data>
   <data name="разговорите са лични; можеш да докладваш неподходящо съобщение." xml:space="preserve"><value>Gespräche sind privat; unangemessene Nachrichten kannst du melden.</value></data>
   <data name="размерът на текста, контрастът и темата се сменят в долната част на страницата." xml:space="preserve"><value>Textgröße, Kontrast und Design lassen sich unten auf der Seite ändern.</value></data>
   <data name="стажът се оценява по критерии, а фирмата решава за интервю." xml:space="preserve"><value>das Praktikum wird nach Kriterien bewertet, und die Firma entscheidet über ein Gespräch.</value></data>

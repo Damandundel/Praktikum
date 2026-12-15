@@ -49,8 +49,11 @@
 
     --radius: 3px;
     --shadow-hard: 5px 5px 0 var(--ink);
+    /* Движение „печатница“: --ease/--t-fast за отговор на действие, --ease-press/--t-slow за поява на съдържание. */
     --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-press: cubic-bezier(0.65, 0, 0.35, 1);
+    --t-fast: 0.25s;
+    --t-slow: 0.7s;
     --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     color-scheme: light;
 }
@@ -149,7 +152,7 @@
 /* ---------- Основа ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 8rem; overflow-x: clip; } /* 8rem: лепкавата шапка не закрива заглавието */
 body { overflow-x: clip; }
 
 body {
@@ -181,7 +184,7 @@ h2 { font-size: clamp(1.45rem, 2.6vw, 1.9rem); }
 h3 { font-size: 1.25rem; }
 p { margin: 0 0 1em; text-wrap: pretty; }
 
-a { color: var(--ink); text-decoration-line: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; transition: color 0.2s, text-decoration-color 0.2s; }
+a { color: var(--ink); text-decoration-line: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; transition: color var(--t-fast) var(--ease), text-decoration-color var(--t-fast) var(--ease); }
 a:hover { color: var(--accent); }
 
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
@@ -219,12 +222,8 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
 .preserve-lines { white-space: pre-line; }
 
 /* Маркер: жълто подчертаване зад думата, като с флумастер. */
-.marker {
-    background-image: linear-gradient(transparent 58%, var(--marker) 58%, var(--marker) 90%, transparent 90%);
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
-    padding: 0 0.08em;
-}
+.marker { position: relative; display: inline-block; isolation: isolate; padding: 0 0.08em; }
+.marker::before { content: ""; position: absolute; z-index: -1; inset: 58% 0 10%; background: var(--marker); transform-origin: left; }
 
 /* Ръчно нарисувано подчертаване под дума (SVG, рисува се с анимация). */
 .scribble { position: relative; display: inline-block; white-space: nowrap; }
@@ -232,7 +231,7 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
 .scribble path { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; }
 
 /* ---------- Горна част: „шапка на вестник“ ---------- */
-.site-header { position: sticky; top: 0; z-index: 100; background-color: var(--paper); background-image: var(--grain); transition: box-shadow 0.25s; }
+.site-header { position: sticky; top: 0; z-index: 100; background-color: var(--paper); background-image: var(--grain); transition: box-shadow var(--t-fast) var(--ease); }
 .site-header.is-scrolled { box-shadow: 0 1px 0 var(--rule-strong), 0 10px 24px -18px rgba(0, 0, 0, 0.5); }
 
 .masthead-bar { border-bottom: 1px solid var(--rule); color: var(--muted); }
@@ -242,12 +241,12 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
 .header-inner { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem; padding-top: 0.75rem; padding-bottom: 0.75rem; border-bottom: 3px double var(--rule-strong); }
 
 .brand { display: inline-flex; align-items: baseline; gap: 0.4rem; font-family: var(--font-display); font-size: 1.75rem; font-weight: 900; font-style: italic; letter-spacing: -0.03em; color: var(--ink); text-decoration: none; }
-.brand-mark { display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem; align-self: center; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 1.1rem; font-style: normal; transition: transform 0.5s var(--ease-spring); }
+.brand-mark { display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem; align-self: center; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 1.1rem; font-style: normal; transition: transform var(--t-fast) var(--ease); }
 .brand:hover { color: var(--ink); }
 .brand:hover .brand-mark { transform: rotate(-20deg) scale(1.08); }
 
 .nav-toggle { margin-left: auto; display: inline-flex; flex-direction: column; gap: 5px; padding: 0.6rem; background: none; border: 1px solid var(--ink); border-radius: var(--radius); cursor: pointer; }
-.nav-toggle span { width: 22px; height: 2px; background: var(--ink); transition: transform 0.25s var(--ease), opacity 0.2s; }
+.nav-toggle span { width: 22px; height: 2px; background: var(--ink); transition: transform var(--t-fast) var(--ease), opacity var(--t-fast) var(--ease); }
 .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
 .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
@@ -276,7 +275,7 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
     background: var(--accent);
     transform: scaleX(0);
     transform-origin: right;
-    transition: transform 0.35s var(--ease);
+    transition: transform var(--t-fast) var(--ease);
 }
 .nav-link:hover, .nav-trigger:hover { color: var(--ink); }
 .nav-link:hover::after, .nav-trigger:hover::after, .nav-link.is-active::after { transform: scaleX(1); transform-origin: left; }
@@ -284,7 +283,7 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
 .nav-link .icon { width: 1.05rem; height: 1.05rem; opacity: 0.7; }
 .nav-spacer { flex: 1; }
 .nav-label { display: inline-flex; align-items: center; gap: 0.35rem; }
-.nav-caret { width: 0; height: 0; border: 4px solid transparent; border-top-color: currentColor; border-bottom: 0; transition: transform 0.25s; }
+.nav-caret { width: 0; height: 0; border: 4px solid transparent; border-top-color: currentColor; border-bottom: 0; transition: transform var(--t-fast) var(--ease); }
 .nav-dropdown { position: relative; }
 .nav-dropdown.is-open .nav-caret { transform: rotate(180deg); }
 
@@ -302,9 +301,9 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
     box-shadow: var(--shadow-hard);
 }
 .nav-dropdown-right .dropdown-menu { left: auto; right: 0; }
-.nav-dropdown.is-open > .dropdown-menu { display: flex; animation: drop-in 0.22s var(--ease); }
-.dropdown-menu a, .dropdown-menu button { display: block; width: 100%; padding: 0.55rem 0.75rem; background: none; border: 0; color: var(--ink); font: 500 0.95rem var(--font-body); text-align: left; text-decoration: none; cursor: pointer; transition: background 0.15s, padding 0.2s var(--ease); }
-.dropdown-menu a:hover, .dropdown-menu button:hover { background: var(--accent-soft); padding-left: 1rem; }
+.nav-dropdown.is-open > .dropdown-menu { display: flex; animation: print-sheet var(--t-fast) var(--ease); }
+.dropdown-menu a, .dropdown-menu button { display: block; width: 100%; padding: 0.55rem 0.75rem; background: none; border: 0; color: var(--ink); font: 500 0.95rem var(--font-body); text-align: left; text-decoration: none; cursor: pointer; transition: background var(--t-fast) var(--ease); }
+.dropdown-menu a:hover, .dropdown-menu button:hover { background: var(--accent-soft); }
 .dropdown-menu .menu-heading { padding: 0.5rem 0.75rem 0.2rem; font: 500 0.7rem var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .dropdown-menu .menu-separator { height: 1px; margin: 0.35rem 0; background: var(--rule); }
 .dropdown-menu form { margin: 0; }
@@ -328,7 +327,7 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
 /* ---------- Езици ---------- */
 .flag { width: 1.4rem; height: 0.95rem; flex: none; box-shadow: 0 0 0 1px var(--rule); }
 .lang-switch { display: inline-flex; gap: 0.15rem; }
-.lang-option { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.2rem 0.45rem; background: none; border: 1px solid transparent; color: var(--muted); cursor: pointer; transition: color 0.2s, border-color 0.2s; }
+.lang-option { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.2rem 0.45rem; background: none; border: 1px solid transparent; color: var(--muted); cursor: pointer; transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease); }
 .lang-option:hover { color: var(--ink); }
 .lang-option.is-current { color: var(--ink); border-color: var(--ink); }
 .lang-option .flag { width: 1.1rem; height: 0.75rem; }
@@ -336,11 +335,11 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
 .lang-picker { margin: 0 0 1.5rem; padding: 0; border: 0; }
 .lang-picker legend { margin-bottom: 0.6rem; font: 500 0.72rem var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .lang-picker-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.5rem; }
-.lang-card { position: relative; display: flex; align-items: center; gap: 0.65rem; padding: 0.7rem 0.8rem; background: var(--sheet); border: 1px solid var(--rule); cursor: pointer; transition: border-color 0.2s, box-shadow 0.25s var(--ease), transform 0.25s var(--ease); }
+.lang-card { position: relative; display: flex; align-items: center; gap: 0.65rem; padding: 0.7rem 0.8rem; background: var(--sheet); border: 1px solid var(--rule); cursor: pointer; transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), transform var(--t-fast) var(--ease); }
 .lang-card:hover { border-color: var(--ink); transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--ink); }
 .lang-card input { position: absolute; opacity: 0; pointer-events: none; }
 .lang-card:has(input:checked) { border-color: var(--ink); box-shadow: 3px 3px 0 var(--accent); }
-.lang-card:has(input:checked)::after { content: "✓"; position: absolute; top: -0.55rem; right: -0.55rem; display: grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 0.75rem; font-weight: 800; animation: pop 0.35s var(--ease-spring); }
+.lang-card:has(input:checked)::after { content: "✓"; position: absolute; top: -0.55rem; right: -0.55rem; display: grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 0.75rem; font-weight: 800; animation: stamp-in var(--t-fast) var(--ease); }
 .lang-card:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
 .lang-card-text { display: flex; flex-direction: column; line-height: 1.25; }
 .lang-card-text strong { font-family: var(--font-display); font-size: 1rem; }
@@ -349,7 +348,7 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
 /* ---------- Основно съдържание ---------- */
 .main-content { flex: 1; width: 100%; padding-top: 2.25rem; padding-bottom: 4rem; outline: none; }
 
-.page-header { margin-bottom: 2rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--rule-strong); }
+.page-header { position: relative; margin-bottom: 2rem; padding-bottom: 1.25rem; }
 .page-header h1 { margin-bottom: 0.25rem; }
 .page-header p { margin: 0; }
 .page-header-actions { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; }
@@ -365,7 +364,7 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
 /* ---------- Карти: лист хартия с тънка рамка; при посочване „изскача“ с твърда сянка ---------- */
 .card { position: relative; padding: 1.5rem; background: var(--sheet); border: 1px solid var(--rule); border-radius: var(--radius); }
 .card > :last-child { margin-bottom: 0; }
-.card-hover, .position-card, .action-card { transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.2s; }
+.card-hover, .position-card, .action-card { transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease); }
 .card-hover:hover, .position-card:hover, a.action-card:hover { transform: translate(-4px, -4px); border-color: var(--ink); box-shadow: var(--shadow-hard); }
 .card-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
 .card-footer { margin: 1.25rem 0 0; padding-top: 1rem; border-top: 1px dashed var(--rule); font-size: 0.95rem; }
@@ -388,7 +387,7 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
     letter-spacing: 0.01em;
     text-decoration: none;
     cursor: pointer;
-    transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s, color 0.2s;
+    transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
 }
 .btn:hover { color: var(--paper); transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--accent); }
 .btn:active { transform: translate(1px, 1px); box-shadow: none; }
@@ -401,7 +400,7 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
 .btn-danger:hover { background: var(--danger); color: var(--paper); box-shadow: 3px 3px 0 var(--ink); }
 .btn-small { padding: 0.45rem 0.8rem; font-size: 0.85rem; }
 .btn-block { width: 100%; }
-.btn-arrow::after { content: "→"; font-family: var(--font-body); transition: transform 0.3s var(--ease-spring); }
+.btn-arrow::after { content: "→"; font-family: var(--font-body); transition: transform var(--t-fast) var(--ease); }
 .btn-arrow:hover::after { transform: translateX(5px); }
 .btn[disabled] { opacity: 0.5; pointer-events: none; }
 
@@ -419,7 +418,7 @@ input[type="text"], input[type="email"], input[type="password"], input[type="num
     border-radius: var(--radius) var(--radius) 0 0;
     color: var(--ink);
     font: 1rem var(--font-body);
-    transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+    transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
 }
 input:hover, select:hover, textarea:hover { background: var(--paper-2); }
 input:focus, select:focus, textarea:focus { outline: none; background: var(--sheet); border-bottom-color: var(--accent); box-shadow: 0 2px 0 var(--accent); }
@@ -437,7 +436,7 @@ textarea { resize: vertical; min-height: 7rem; }
 .filter-actions { display: flex; gap: 0.6rem; margin-bottom: 1.15rem; }
 
 /* ---------- Съобщения ---------- */
-.alert { margin-bottom: 1.5rem; padding: 0.9rem 1.1rem; border-left: 4px solid; font-weight: 600; animation: slide-in 0.45s var(--ease); }
+.alert { margin-bottom: 1.5rem; padding: 0.9rem 1.1rem; border-left: 4px solid; font-weight: 600; animation: print-sheet var(--t-fast) var(--ease); }
 .alert-success { background: var(--success-bg); border-color: var(--success); color: var(--success); }
 .alert-danger { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
 .notice { padding: 1rem 1.15rem; background: var(--paper-2); border-left: 4px solid var(--ink); }
@@ -462,7 +461,7 @@ textarea { resize: vertical; min-height: 7rem; }
 .table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
 .table th { padding: 0.85rem 1rem; border-bottom: 2px solid var(--ink); font: 500 0.7rem var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; text-align: left; color: var(--muted); }
 .table td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--rule); vertical-align: middle; }
-.table tbody tr { transition: background 0.2s; }
+.table tbody tr { transition: background var(--t-fast) var(--ease); }
 .table tbody tr:hover { background: var(--accent-soft); }
 .table .actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.4rem; }
 .inline-form { display: inline; margin: 0; }
@@ -476,7 +475,7 @@ textarea { resize: vertical; min-height: 7rem; }
 
 /* ---------- Напредък, статистика, времева линия (общи компоненти) ---------- */
 .progress { height: 0.5rem; background: var(--paper-2); border: 1px solid var(--rule); overflow: hidden; }
-.progress-bar { height: 100%; background: var(--accent); transition: width 0.8s var(--ease); }
+.progress-bar { height: 100%; background: var(--accent); }
 .stat-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
 .stat { padding: 1rem 0; border-top: 3px solid var(--ink); }
 .stat-value { display: block; font: 900 2.6rem/1 var(--font-display); }
@@ -489,7 +488,7 @@ textarea { resize: vertical; min-height: 7rem; }
 .site-footer { margin-top: auto; background: var(--ink); color: var(--paper); }
 .site-footer a { color: var(--paper); text-decoration-color: var(--accent); }
 .site-footer a:hover { color: var(--accent); }
-.footer-headline { padding: 3rem 0 1.5rem; border-bottom: 1px solid rgba(255, 255, 255, 0.18); }
+.footer-headline { padding-block: 3rem 1.5rem; border-bottom: 1px solid rgba(255, 255, 255, 0.18); }
 .footer-headline p { margin: 0; font: italic 700 clamp(1.6rem, 4vw, 2.8rem)/1.1 var(--font-display); color: var(--paper); }
 .footer-headline em { color: var(--accent); }
 .footer-grid { display: grid; gap: 2rem; grid-template-columns: 1fr; padding-top: 2rem; padding-bottom: 2rem; }
@@ -501,32 +500,23 @@ textarea { resize: vertical; min-height: 7rem; }
 .site-footer .lang-option { color: rgba(255, 255, 255, 0.65); }
 .site-footer .lang-option:hover, .site-footer .lang-option.is-current { color: var(--paper); border-color: var(--paper); }
 :root[data-theme="dark"] .site-footer, :root[data-contrast="high"] .site-footer { border-top: 1px solid var(--rule-strong); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .site-footer { background: #0d0c0a; color: var(--ink); } }
-:root[data-theme="dark"] .site-footer { background: #0d0c0a; }
+/* В тъмната тема долната част остава тъмна, затова светлият ѝ текст (--paper) се задава отново. */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]):not([data-contrast="high"]) .site-footer { --paper: #efe8dc; background: #0d0c0a; } }
+:root[data-theme="dark"]:not([data-contrast="high"]) .site-footer { --paper: #efe8dc; background: #0d0c0a; }
 @media (min-width: 860px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1.6fr; } }
 
 .a11y-controls { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.a11y-controls button { padding: 0.4rem 0.7rem; background: transparent; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px; color: var(--paper); font: 600 0.82rem var(--font-body); cursor: pointer; transition: background 0.2s, border-color 0.2s, transform 0.2s var(--ease-spring); }
+.a11y-controls button { padding: 0.4rem 0.7rem; background: transparent; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px; color: var(--paper); font: 600 0.82rem var(--font-body); cursor: pointer; transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease); }
 .a11y-controls button:hover { border-color: var(--paper); transform: translateY(-2px); }
 .a11y-controls button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .a11y-controls button, :root:not([data-theme="light"]) .site-footer a { color: var(--ink); } }
 
 /* ---------- Ключови кадри ---------- */
-@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-@keyframes drop-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
-@keyframes slide-in { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
-@keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
-
-.main-content > * { animation: rise 0.6s var(--ease) backwards; }
-.main-content > *:nth-child(2) { animation-delay: 0.07s; }
-.main-content > *:nth-child(3) { animation-delay: 0.14s; }
-.main-content > *:nth-child(n+4) { animation-delay: 0.21s; }
 
 /* Без анимации: по системна настройка или от панела „Достъпност“. */
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+    *, *::before, *::after { animation-duration: 0.001ms !important; animation-delay: 0s !important; transition-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
 }
-:root[data-motion="reduce"] *, :root[data-motion="reduce"] *::before, :root[data-motion="reduce"] *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+:root[data-motion="reduce"] *, :root[data-motion="reduce"] *::before, :root[data-motion="reduce"] *::after { animation-duration: 0.001ms !important; animation-delay: 0s !important; transition-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
 :root[data-motion="reduce"] { scroll-behavior: auto; }
 
 @media (min-width: 700px) {
@@ -538,6 +528,7 @@ textarea { resize: vertical; min-height: 7rem; }
 @media print {
     .site-header, .site-footer, .btn, .filter-bar { display: none !important; }
     body { background: #fff; color: #000; }
+    .reveal.is-waiting * { clip-path: none !important; opacity: 1 !important; }
 }
 
 /* Висок контраст в долната част: без полупрозрачни цветове. */
@@ -576,27 +567,45 @@ textarea { resize: vertical; min-height: 7rem; }
 .stamp-core { position: absolute; inset: 0; display: grid; place-items: center; margin: auto; width: 5.25rem; height: 5.25rem; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font: italic 900 2.8rem var(--font-display); transform: rotate(-8deg); }
 
 /* Бягаща лента с ключови думи. */
-.ticker { margin: 0 calc(50% - 50vw) 3.5rem; padding: 0.85rem 0; overflow: hidden; background: var(--ink); color: var(--paper); border-top: 3px double var(--paper); border-bottom: 3px double var(--paper); }
+.ticker { position: relative; margin: 0 calc(50% - 50vw) 3.5rem; padding: 0.85rem 0; overflow: hidden; background: var(--ink); color: var(--paper); border-top: 3px double var(--paper); border-bottom: 3px double var(--paper); }
 .ticker-track { display: flex; gap: 2rem; width: max-content; font: italic 700 clamp(1.3rem, 2.6vw, 2rem)/1 var(--font-display); white-space: nowrap; }
 .ticker-dot { color: var(--accent); font-style: normal; }
+/* Пауза: обикновено поле за отметка (работи и без JavaScript), нарисувано като бутон. */
+.ticker .ticker-pause { appearance: none; position: absolute; inset: 0 0 0 auto; display: grid; place-items: center; width: 3.5rem; margin: 0; background: var(--ink); color: var(--paper); cursor: pointer; }
+.ticker .ticker-pause::before { content: ""; width: 0.8rem; height: 1rem; border: solid currentColor; border-width: 0 0.25rem; }
+.ticker .ticker-pause:checked::before { border: 0; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.ticker .ticker-pause:hover { color: var(--accent); }
+.ticker .ticker-pause:focus-visible { outline: 3px solid var(--accent); outline-offset: -5px; box-shadow: none; }
 
 /* Стъпки: колони като във вестник, с големи номера. */
 .steps { display: grid; gap: 0; grid-template-columns: 1fr; margin: 0 0 4rem; padding: 0; list-style: none; counter-reset: step; }
 .steps li { position: relative; padding: 1.25rem 0 1.25rem; border-top: 1px solid var(--rule); counter-increment: step; }
-.steps li::before { content: counter(step, decimal-leading-zero); display: block; margin-bottom: 0.5rem; font: 900 3.25rem/1 var(--font-display); color: transparent; -webkit-text-stroke: 1.5px var(--ink); transition: color 0.35s var(--ease); }
+.steps li::before { content: counter(step, decimal-leading-zero); display: block; margin-bottom: 0.5rem; font: 900 3.25rem/1 var(--font-display); color: transparent; -webkit-text-stroke: 1.5px var(--ink); transition: color var(--t-fast) var(--ease); }
 .steps li:hover::before { color: var(--accent); -webkit-text-stroke-color: var(--accent); }
 .steps h3 { margin-bottom: 0.4rem; }
 .steps p { margin: 0; color: var(--ink-2); }
 
 /* Роли: каре като малки обяви. */
 .feature-grid { display: grid; gap: 0; grid-template-columns: 1fr; margin-bottom: 4rem; border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); }
-.feature-card { padding: 1.5rem; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); background: var(--sheet); transition: background 0.3s var(--ease), color 0.3s; }
+.feature-card { padding: 1.5rem; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); background: var(--sheet); transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
 .feature-card h3 { margin: 0.9rem 0 0.4rem; }
 .feature-card p { margin: 0; color: var(--ink-2); }
-.feature-card:hover { background: var(--ink); color: var(--paper); }
-.feature-card:hover h3, .feature-card:hover p { color: var(--paper); }
-.feature-card:hover .feature-icon { background: var(--accent); color: var(--accent-ink); transform: rotate(-12deg) scale(1.08); }
-.feature-icon { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1.5px solid currentColor; border-radius: 50%; transition: transform 0.4s var(--ease-spring), background 0.3s, color 0.3s; }
+@media (hover: hover) { /* на телефон докосването не бива да оставя картата обърната */
+    .feature-card:hover { background: var(--ink); color: var(--paper); }
+    .feature-card:hover h3, .feature-card:hover p { color: var(--paper); }
+    .feature-card:hover .feature-icon { background: var(--accent); color: var(--accent-ink); transform: rotate(-12deg) scale(1.08); }
+}
+.feature-icon { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1.5px solid currentColor; border-radius: 50%; transition: transform var(--t-fast) var(--ease), background var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
+
+/* На телефон ролите са лента, която се плъзга с пръст и спира до всяка карта; отдолу линия за напредък. */
+.feature-progress { display: none; }
+@media (max-width: 699.98px) {
+    .feature-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; gap: 0.75rem; margin: 0 -1.25rem 1rem; padding: 0 1.25rem; border: 0; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 1.25rem; scrollbar-width: none; }
+    .feature-grid:focus-visible { outline-offset: -3px; }
+    .feature-card { border: 1px solid var(--ink); scroll-snap-align: start; }
+    .feature-progress { display: block; height: 3px; margin-bottom: 4rem; background: var(--rule); }
+    .feature-progress::before { content: ""; display: block; height: 100%; background: var(--accent); transform: scaleX(calc((1 + 5 * var(--p, 0)) / 6)); transform-origin: left; }
+}
 
 /* Голям цитат. */
 .pullquote { display: grid; gap: 1.5rem; justify-items: start; margin-bottom: 2rem; padding: 2.5rem 0; border-top: 3px double var(--rule-strong); border-bottom: 3px double var(--rule-strong); }
@@ -606,10 +615,9 @@ textarea { resize: vertical; min-height: 7rem; }
 .pullquote footer { font: 500 0.75rem var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 
 /* ---------- Табло след вход ---------- */
-.dash-head { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 3px double var(--rule-strong); }
+.dash-head { position: relative; margin-bottom: 2rem; padding-bottom: 1.5rem; }
 .dash-head h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin-bottom: 0.5rem; }
 .dash-head .lead { margin: 0; }
-.wave { display: inline-block; transform-origin: 70% 70%; }
 .dash { display: grid; gap: 1.5rem; grid-template-columns: 1fr; }
 .dash-side { display: flex; flex-direction: column; gap: 1.25rem; }
 .action-grid { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
@@ -701,74 +709,67 @@ textarea { resize: vertical; min-height: 7rem; }
 /* Плавен преход между страниците (View Transitions API; браузъри без поддръжка го пропускат). */
 @view-transition { navigation: auto; }
 .site-header { view-transition-name: masthead; }
-.site-footer { view-transition-name: colophon; }
-::view-transition-old(root) { animation: 0.25s var(--ease) both page-out; }
-::view-transition-new(root) { animation: 0.45s var(--ease) both page-in; }
-@keyframes page-out { to { opacity: 0; transform: translateY(-8px); } }
-@keyframes page-in { from { opacity: 0; transform: translateY(14px); } }
+/* Новата страница е нов лист върху стария; кликовете не чакат края на прехода. */
+::view-transition { pointer-events: none; }
+::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: print-sheet var(--t-slow) var(--ease-press) both; mix-blend-mode: normal; }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
-:root[data-motion="reduce"] { view-transition-name: none; }
+:root[data-motion="reduce"]::view-transition-group(*), :root[data-motion="reduce"]::view-transition-old(*), :root[data-motion="reduce"]::view-transition-new(*) { animation: none !important; }
 
 /* Лента за напредъка при превъртане. */
 .scroll-progress { position: fixed; top: 0; left: 0; z-index: 200; width: 100%; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left; pointer-events: none; }
 
 /* Двойната линия под шапката се „отпечатва“ отляво надясно при зареждане. */
 .header-inner { position: relative; border-bottom-color: transparent; }
-.header-inner::after { content: ""; position: absolute; left: 1.25rem; right: 1.25rem; bottom: -3px; height: 3px; border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); transform-origin: left; animation: print-rule 1.1s var(--ease) 0.1s both; }
+.header-inner::after { content: ""; position: absolute; left: 1.25rem; right: 1.25rem; bottom: -3px; height: 3px; border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); transform-origin: left; animation: print-rule var(--t-slow) var(--ease-press) 0.1s both; }
 @keyframes print-rule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
-/* Заглавието се появява дума по дума (думите се обвиват от site.js). */
-.headline .word { display: inline-block; opacity: 0; transform: translateY(0.45em) rotate(2deg); animation: word-in 0.7s var(--ease) both; animation-delay: calc(var(--i, 0) * 70ms + 150ms); }
-@keyframes word-in { to { opacity: 1; transform: none; } }
+/* Първа страница: линия -> лист -> печат. Линията се изтегля, съдържанието се открива изпод нея
+   (--d е редът), подчертаването и маркерът минават през думите, а печатът пада последен, веднъж. */
+.front .kicker::before { transform-origin: left; animation: print-rule var(--t-slow) var(--ease-press) 0.1s backwards; }
+.front :is(.headline, .lead, .hero-actions), .front-index { animation: print-sheet var(--t-slow) var(--ease-press) var(--d) backwards; }
+.front .headline { --d: 0.3s; }
+.front .lead { --d: 0.45s; }
+.front .hero-actions, .front-index { --d: 0.6s; }
+.scribble svg { animation: print-stroke var(--t-slow) var(--ease-press) 1s backwards; }
+.front .marker::before { animation: print-rule var(--t-slow) var(--ease-press) 1.2s backwards; }
+.stamp { animation: stamp-in var(--t-fast) var(--ease-press) 1.8s backwards; }
+@keyframes print-sheet { from { clip-path: inset(-1.5rem -1.5rem calc(100% + 2px)); } to { clip-path: inset(-1.5rem); } }
+@keyframes print-stroke { from { clip-path: inset(-100% 100% -100% -5%); } to { clip-path: inset(-100% -5%); } }
+@keyframes stamp-in { from { opacity: 0; transform: rotate(-14deg) scale(1.7); } to { opacity: 1; transform: none; } }
 
-/* Ръчното подчертаване се рисува след заглавието. */
-.scribble path { stroke-dasharray: 260; stroke-dashoffset: 260; animation: draw 0.9s var(--ease) 0.9s forwards; }
-@keyframes draw { to { stroke-dashoffset: 0; } }
-
-/* Маркерът „минава“ през думата. */
-.headline .marker { background-size: 0% 100%; animation: marker 0.7s var(--ease) 1.4s forwards; }
-@keyframes marker { to { background-size: 100% 100%; } }
-
-/* Печатът се върти бавно; при превъртане site.js добавя още завъртане. */
-.stamp svg { animation: spin 24s linear infinite; }
-.stamp-core { transition: transform 0.5s var(--ease-spring); }
-.stamp:hover .stamp-core { transform: rotate(8deg) scale(1.08); }
-@keyframes spin { to { transform: rotate(360deg); } }
-.stamp { transform: rotate(var(--scroll-turn, 0deg)); transition: transform 0.2s linear; }
-
-/* Бягащата лента се движи безкрайно и спира при посочване. */
+/* Бягащата лента се движи безкрайно; спира при посочване или с бутона за пауза. */
 .ticker-track { animation: ticker 32s linear infinite; }
-.ticker:hover .ticker-track { animation-play-state: paused; }
-@keyframes ticker { to { transform: translateX(-50%); } }
+.ticker:hover .ticker-track, .ticker:has(.ticker-pause:checked) .ticker-track { animation-play-state: paused; }
+@keyframes ticker { to { transform: translateX(calc(-50% - 1rem)); } } /* 1rem = половината gap, за да няма подскок */
+:root[data-motion="reduce"] .ticker .ticker-pause { display: none; }
+@media (prefers-reduced-motion: reduce) { .ticker .ticker-pause { display: none; } }
 
-/* Появяване при превъртане, с поредност за елементите вътре. */
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
-.reveal.is-visible { opacity: 1; transform: none; }
-.reveal .steps li, .reveal .feature-card { opacity: 0; transform: translateY(18px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease), background 0.3s var(--ease), color 0.3s; }
-.reveal.is-visible .steps li, .reveal.is-visible .feature-card { opacity: 1; transform: none; }
-.reveal.is-visible :is(.steps li, .feature-card):nth-child(2) { transition-delay: 0.08s, 0.08s, 0s, 0s; }
-.reveal.is-visible :is(.steps li, .feature-card):nth-child(3) { transition-delay: 0.16s, 0.16s, 0s, 0s; }
-.reveal.is-visible :is(.steps li, .feature-card):nth-child(4) { transition-delay: 0.24s, 0.24s, 0s, 0s; }
-.reveal.is-visible :is(.steps li, .feature-card):nth-child(5) { transition-delay: 0.32s, 0.32s, 0s, 0s; }
-.reveal.is-visible :is(.steps li, .feature-card):nth-child(6) { transition-delay: 0.4s, 0.4s, 0s, 0s; }
+/* Секциите при превъртане: същият ред – линия, лист, печат. Скриват се само докато site.js ги чака
+   (.is-waiting); без JavaScript съдържанието е видимо. */
+.section-head, .pullquote { position: relative; border-color: transparent; }
+.section-head::before, .pullquote::before, .pullquote::after { content: ""; position: absolute; inset: -3px 0 auto; border-top: 3px double var(--rule-strong); transform-origin: left; }
+.pullquote::after { inset: auto 0 -3px; }
+.section-num, .pullquote blockquote p::before { transform-origin: left; }
+.section-num { display: inline-block; }
+.reveal .section-head::before, .pullquote::before, .pullquote::after { animation: print-rule var(--t-slow) var(--ease-press) backwards; }
+.reveal :is(.section-head > *, .steps li, .feature-card, blockquote) { animation: print-sheet var(--t-slow) var(--ease-press) var(--d, 0.25s) backwards; }
+.reveal :is(.steps li, .feature-card) { --d: 0.4s; }
+.reveal :is(.steps li, .feature-card):nth-child(2) { --d: 0.5s; }
+.reveal :is(.steps li, .feature-card):nth-child(3) { --d: 0.6s; }
+.reveal :is(.steps li, .feature-card):nth-child(4) { --d: 0.7s; }
+.reveal :is(.steps li, .feature-card):nth-child(5) { --d: 0.8s; }
+.reveal :is(.steps li, .feature-card):nth-child(6) { --d: 0.9s; }
+.reveal .section-num, .reveal blockquote p::before { animation: stamp-in var(--t-fast) var(--ease-press) 1s backwards; }
+.reveal.is-waiting :is(.section-head > *, .steps li, .feature-card, blockquote) { animation: none; clip-path: inset(0 0 100%); }
+.reveal.is-waiting .section-head::before, .pullquote.is-waiting::before, .pullquote.is-waiting::after { animation: none; transform: scaleX(0); }
+.reveal.is-waiting .section-num, .reveal.is-waiting blockquote p::before { animation: none; }
+.reveal.is-waiting .feature-grid { border-color: transparent; }
 
-/* Обявите влизат една след друга, а печатът със срока се „удря“. */
-.card-grid > *, .action-grid > * { animation: rise 0.6s var(--ease) backwards; animation-delay: calc(var(--i, 0) * 60ms); }
-.deadline-stamp { animation: thump 0.5s var(--ease-spring) both; animation-delay: calc(var(--i, 0) * 60ms + 0.45s); }
+/* Вътрешни страници: линията под заглавието се изтегля, листовете излизат един след друг
+   (--i идва от site.js), а печатът със срока пада последен. */
+.page-header::after, .dash-head::after { content: ""; position: absolute; inset: auto 0 0; border-bottom: 1px solid var(--rule-strong); transform-origin: left; animation: print-rule var(--t-slow) var(--ease-press) 0.1s backwards; }
+.dash-head::after { border-bottom: 3px double var(--rule-strong); }
+:is(.card-grid, .action-grid, .people-grid, .notif-list, .assignment-list) > * { animation: print-sheet var(--t-slow) var(--ease-press) calc(var(--i, 0) * 60ms + 0.25s) backwards; }
+.deadline-stamp { animation: thump var(--t-fast) var(--ease-press) calc(var(--i, 0) * 60ms + 0.95s) both; }
 @keyframes thump { from { opacity: 0; transform: rotate(-4deg) scale(1.8); } to { opacity: 1; transform: rotate(-4deg) scale(1); } }
-
-/* Махащата ръка на таблото. */
-.wave { animation: wave 2.2s var(--ease) 0.6s 2; }
-@keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(16deg); } 20%, 40% { transform: rotate(-8deg); } }
-
-/* Голямото число на страницата за грешка леко „трепти“, като мастило. */
-.error-code { animation: ink 3.5s ease-in-out infinite alternate; }
-@keyframes ink { from { -webkit-text-stroke-width: 2px; } to { -webkit-text-stroke-width: 3px; letter-spacing: -0.05em; } }
-
-/* Бутоните: стрелката „отскача“, а при натискане бутонът се притиска към хартията. */
-.btn-primary:focus-visible { animation: nudge 0.5s var(--ease-spring); }
-@keyframes nudge { 50% { transform: translate(-3px, -3px); } }
-
-/* Карта с курсор: лек наклон към мишката (стойностите се задават от site.js). */
-.tilt { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.2s var(--ease), box-shadow 0.3s var(--ease); }
-a.action-card.tilt:hover, .front-index.tilt:hover { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate(-4px, -4px); }

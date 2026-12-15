@@ -142,6 +142,7 @@
   <data name="Паролите не съвпадат." xml:space="preserve"><value>The passwords do not match.</value></data>
   <data name="Паролите са защитени, а файловете и разговорите са достъпни само за участниците в тях." xml:space="preserve"><value>Passwords are protected, and files and conversations are available only to the people in them.</value></data>
   <data name="Паролите се пазят само като необратими хешове. Сесията се поддържа със защитена бисквитка." xml:space="preserve"><value>Passwords are stored only as irreversible hashes. The session uses a secure cookie.</value></data>
+  <data name="Пауза на бягащата лента" xml:space="preserve"><value>Pause the scrolling banner</value></data>
   <data name="Период" xml:space="preserve"><value>Period</value></data>
   <data name="Период на практиката" xml:space="preserve"><value>Internship period</value></data>
   <data name="Периодът не може да се променя, след като има подадени кандидатури." xml:space="preserve"><value>The period cannot be changed once applications have been submitted.</value></data>
