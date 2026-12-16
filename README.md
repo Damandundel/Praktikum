@@ -85,7 +85,7 @@ dotnet run --project Praktikum/src/Praktikum.Web
 ## Тестове
 
 ```bash
-dotnet test   # 15 unit + 48 интеграционни теста, без Docker и SQL Server
+dotnet test   # 15 unit + 49 интеграционни теста, без Docker и SQL Server
 ```
 
 ## CI
