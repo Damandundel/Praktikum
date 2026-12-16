@@ -5,8 +5,38 @@
     var tickerWords = new[] { "Профил и CV", "Кандидатура", "Наставник", "Уроци", "Задания", "Оценка", "Интервю", "Чат" };
 }
 
+@functions {
+    private static string ToJson(object value) => System.Text.Json.JsonSerializer.Serialize(value);
+}
+
 @if (!isAuthenticated)
 {
+    // Текстовете за вестника и за пробата на срока; рисуват се от landing.js на избрания език.
+    var paper = new
+    {
+        date = DateTime.Now.ToString("d MMMM yyyy", System.Globalization.CultureInfo.CurrentUICulture),
+        issue = L["Брой 01 · Ученически стажове"].Value,
+        headline = L["{0} започва първия си стаж"].Value,
+        empty = L["Тук ще пише твоето име"].Value,
+        articles = new[]
+        {
+            new[] { L["Създай профил"].Value, L["Добави училище, образование, предишни стажове и постижения. Свържи се с други ученици и фирми."].Value },
+            new[] { L["Кандидатствай"].Value, L["Разгледай позициите, попитай фирмата в чата и изпрати кандидатура с мотивационно писмо."].Value },
+            new[] { L["Стажувай"].Value, L["Получаваш наставник, уроци и задания със срокове. Предаването в срок носи пълните точки."].Value },
+            new[] { L["Получи оценка"].Value, L["Наставникът те оценява, а фирмата решава дали да те покани на интервю."].Value },
+        },
+    };
+    var deadline = new
+    {
+        before = L["{0} дни преди срока"].Value,
+        before1 = L["1 ден преди срока"].Value,
+        today = L["В деня на срока"].Value,
+        after1 = L["1 ден след срока"].Value,
+        after = L["{0} дни след срока"].Value,
+        onTime = L["В срок"].Value,
+        late = L["Със закъснение"].Value,
+    };
+
     <section class="front" aria-labelledby="hero-title">
         <div class="front-lead">
             <p class="kicker">@L["Брой 01 · Ученически стажове"]</p>
@@ -20,25 +50,16 @@
                 <a class="btn btn-primary btn-arrow" asp-controller="Account" asp-action="Register">@L["Създай профил"]</a>
                 <a class="btn btn-outline" asp-controller="Account" asp-action="Login">@L["Вход"]</a>
             </div>
+            <div class="paper-name">
+                <label for="paper-name">@L["Сложи името си на първа страница"]</label>
+                <input type="text" id="paper-name" maxlength="24" autocomplete="off" spellcheck="false" placeholder="@L["Твоето име"]" aria-describedby="paper-note" />
+                <small id="paper-note">@L["Името остава само в браузъра ти."]</small>
+            </div>
         </div>
 
-        <aside class="front-side" aria-label="@L["В този брой"]">
-            <div class="stamp" aria-hidden="true">
-                <svg viewBox="0 0 200 200">
-                    <defs><path id="stamp-circle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs>
-                    <text><textPath href="#stamp-circle">@L["Дипломен проект"].Value.ToUpper(System.Globalization.CultureInfo.CurrentUICulture) · 2027 · PRAKTIKUM · </textPath></text>
-                </svg>
-                <span class="stamp-core">P</span>
-            </div>
-            <div class="front-index">
-                <h2>@L["В този брой"]</h2>
-                <ol>
-                    <li><a href="#how-title">@L["Как работи"]</a><span>01</span></li>
-                    <li><a href="#who-title">@L["За кого е Praktikum"]</a><span>02</span></li>
-                    <li><a href="#rule-title">@L["Правилото за сроковете"]</a><span>03</span></li>
-                </ol>
-            </div>
-        </aside>
+        <div class="front-side" hidden>
+            <div class="paper" data-paper="@ToJson(paper)"><canvas role="img"></canvas></div>
+        </div>
     </section>
 
     <div class="ticker">
@@ -123,8 +144,12 @@
         <h2 id="rule-title" class="visually-hidden">@L["Правилото за сроковете"]</h2>
         <blockquote>
             <p>@L["Предаденото в срок носи пълните точки. След срока – с 20% по-малко."]</p>
-            <footer>@L["— Правилото за сроковете"]</footer>
         </blockquote>
+        <div class="deadline-demo" data-deadline="@ToJson(deadline)">
+            <p class="deadline-score" aria-live="polite"><strong class="deadline-points">100</strong> @L["от 100 точки"] <span class="deadline-mark">@L["В срок"]</span></p>
+            <label for="deadline-day">@L["Кога предаваш?"] <span class="deadline-when"></span></label>
+            <input type="range" id="deadline-day" min="-5" max="5" value="-2" />
+        </div>
         <a class="btn btn-primary btn-arrow" asp-controller="Account" asp-action="Register">@L["Започни сега"]</a>
     </section>
 }
@@ -142,7 +167,7 @@ else
 
     <header class="dash-head">
         <p class="kicker">@L["Твоят брой"] · @role</p>
-        <h1 id="greet-title">@L["Здравей, {0}", first] <span aria-hidden="true">👋</span></h1>
+        <h1 id="greet-title">@L["Здравей, {0}", first]</h1>
         <p class="lead">@L["Ето какво можеш да правиш в Praktikum като"] <strong>@role.ToLowerInvariant()</strong>.</p>
     </header>
 
@@ -192,4 +217,11 @@ else
             </section>
         </aside>
     </div>
+}
+
+@if (!isAuthenticated)
+{
+    @section Scripts {
+        <script src="~/js/landing.js" asp-append-version="true"></script>
+    }
 }

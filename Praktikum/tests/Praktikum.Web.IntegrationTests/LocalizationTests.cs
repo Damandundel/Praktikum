@@ -94,6 +94,17 @@ public class LocalizationTests : IClassFixture<PraktikumFactory>
     }
 
     [Fact]
+    public async Task FrontPageNewspaper_GetsItsHeadlineInTheChosenLanguage()
+    {
+        using var client = _factory.CreateAppClient();
+
+        var body = WebUtility.HtmlDecode((await client.GetAsync("/?ui-culture=en")).Body);
+
+        Assert.Contains("\"headline\":\"{0} starts a first internship\"", body);
+        Assert.Contains("landing.js", body);
+    }
+
+    [Fact]
     public async Task UnsupportedLanguage_IsIgnored()
     {
         using var client = _factory.CreateAppClient();

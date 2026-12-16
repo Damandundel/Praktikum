@@ -20,17 +20,18 @@
 
 /* ---------- Токени: светла тема (по подразбиране) ---------- */
 :root {
-    --paper: #f4efe6;
-    --paper-2: #ebe4d6;
-    --sheet: #fbf8f2;
-    --ink: #16130f;
-    --ink-2: #3a342c;
-    --muted: #6b6358;
-    --rule: rgba(22, 19, 15, 0.16);
-    --rule-strong: #16130f;
-    --accent: #d9381e;
+    --paper: #ecebe6;
+    --paper-2: #e0dfd8;
+    --sheet: #f8f8f4;
+    --ink: #141414;
+    --ink-2: #363634;
+    --muted: #5c5c57;
+    --rule: rgba(20, 20, 20, 0.16);
+    --rule-strong: #141414;
+    --accent: #c92a12;
+    --accent-inverse: #ff6a4d; /* червено върху панел с цвета на мастилото */
     --accent-ink: #ffffff;
-    --accent-soft: rgba(217, 56, 30, 0.1);
+    --accent-soft: rgba(201, 42, 18, 0.1);
     --blue: #1f3a5f;
     --marker: #f6d04d;
     --success: #1f6b45;
@@ -70,6 +71,7 @@
         --rule: rgba(239, 232, 220, 0.16);
         --rule-strong: #efe8dc;
         --accent: #ff6a4d;
+        --accent-inverse: #c92a12;
         --accent-ink: #15130f;
         --accent-soft: rgba(255, 106, 77, 0.14);
         --blue: #9db8dc;
@@ -96,6 +98,7 @@
     --rule: rgba(239, 232, 220, 0.16);
     --rule-strong: #efe8dc;
     --accent: #ff6a4d;
+    --accent-inverse: #c92a12;
     --accent-ink: #15130f;
     --accent-soft: rgba(255, 106, 77, 0.14);
     --blue: #9db8dc;
@@ -206,14 +209,13 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
 .skip-link:focus { left: 0; top: 0; }
 
 .icon { width: 1.25rem; height: 1.25rem; fill: currentColor; flex: none; }
+.icon-empty { width: 2.5rem; height: 2.5rem; color: var(--muted); }
 
 /* Малки надписи в стила на вестник: моноширинни, с главни букви и разредени. */
 .kicker, .meta dt, .badge, .lang-code, .masthead-bar, .footer-colophon {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 600;
 }
 .kicker { display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; color: var(--accent); }
 .kicker::before { content: ""; width: 1.75rem; height: 2px; background: currentColor; }
@@ -304,18 +306,18 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
 .nav-dropdown.is-open > .dropdown-menu { display: flex; animation: print-sheet var(--t-fast) var(--ease); }
 .dropdown-menu a, .dropdown-menu button { display: block; width: 100%; padding: 0.55rem 0.75rem; background: none; border: 0; color: var(--ink); font: 500 0.95rem var(--font-body); text-align: left; text-decoration: none; cursor: pointer; transition: background var(--t-fast) var(--ease); }
 .dropdown-menu a:hover, .dropdown-menu button:hover { background: var(--accent-soft); }
-.dropdown-menu .menu-heading { padding: 0.5rem 0.75rem 0.2rem; font: 500 0.7rem var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.dropdown-menu .menu-heading { padding: 0.5rem 0.75rem 0.2rem; font: 600 0.85rem/1.4 var(--font-body); color: var(--muted); }
 .dropdown-menu .menu-separator { height: 1px; margin: 0.35rem 0; background: var(--rule); }
 .dropdown-menu form { margin: 0; }
 .dropdown-menu .is-danger { color: var(--danger); }
 .dropdown-menu .menu-user { display: flex; align-items: center; gap: 0.75rem; padding: 0.65rem 0.75rem; }
 .dropdown-menu .menu-user strong { display: block; font-family: var(--font-display); font-size: 1.05rem; line-height: 1.2; }
-.dropdown-menu .menu-user span { font: 500 0.7rem var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.dropdown-menu .menu-user span { font: 600 0.85rem/1.4 var(--font-body); color: var(--muted); }
 
 .avatar { display: inline-grid; place-items: center; flex: none; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--ink); color: var(--paper); font: 700 0.9rem var(--font-display); }
 .avatar-md { width: 3.25rem; height: 3.25rem; font-size: 1.3rem; }
 .avatar-lg { width: 6.5rem; height: 6.5rem; font-size: 2.6rem; }
-.badge-count { display: inline-grid; place-items: center; min-width: 1.15rem; height: 1.15rem; padding: 0 0.3rem; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font: 700 0.68rem var(--font-mono); }
+.badge-count { display: inline-grid; place-items: center; min-width: 1.15rem; height: 1.15rem; padding: 0 0.3rem; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font: 600 0.85rem/1.4 var(--font-body); }
 
 @media (min-width: 860px) {
     .masthead-bar .edition { display: inline; }
@@ -333,7 +335,7 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
 .lang-option .flag { width: 1.1rem; height: 0.75rem; }
 
 .lang-picker { margin: 0 0 1.5rem; padding: 0; border: 0; }
-.lang-picker legend { margin-bottom: 0.6rem; font: 500 0.72rem var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.lang-picker legend { margin-bottom: 0.6rem; font: 600 0.85rem/1.4 var(--font-body); color: var(--muted); }
 .lang-picker-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.5rem; }
 .lang-card { position: relative; display: flex; align-items: center; gap: 0.65rem; padding: 0.7rem 0.8rem; background: var(--sheet); border: 1px solid var(--rule); cursor: pointer; transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), transform var(--t-fast) var(--ease); }
 .lang-card:hover { border-color: var(--ink); transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--ink); }
@@ -356,9 +358,9 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
 .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; margin-bottom: 1.5rem; padding-top: 1rem; border-top: 3px double var(--rule-strong); }
 .section-head h2 { margin: 0; }
 .section-head p { margin: 0; color: var(--muted); }
-.section-num { font: 500 0.75rem var(--font-mono); letter-spacing: 0.12em; color: var(--accent); margin-right: 0.75rem; vertical-align: middle; }
+.section-num { font: 600 0.85rem/1.4 var(--font-body); color: var(--accent); margin-right: 0.75rem; vertical-align: middle; }
 
-.breadcrumb { margin-bottom: 1.5rem; font: 500 0.75rem var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.breadcrumb { margin-bottom: 1.5rem; font: 600 0.85rem/1.4 var(--font-body); color: var(--muted); }
 .breadcrumb a { color: var(--muted); }
 
 /* ---------- Карти: лист хартия с тънка рамка; при посочване „изскача“ с твърда сянка ---------- */
@@ -459,7 +461,7 @@ textarea { resize: vertical; min-height: 7rem; }
 /* ---------- Таблици ---------- */
 .table-wrap { overflow-x: auto; background: var(--sheet); border: 1px solid var(--rule); }
 .table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
-.table th { padding: 0.85rem 1rem; border-bottom: 2px solid var(--ink); font: 500 0.7rem var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; text-align: left; color: var(--muted); }
+.table th { padding: 0.85rem 1rem; border-bottom: 2px solid var(--ink); font: 600 0.85rem/1.4 var(--font-body); text-align: left; color: var(--muted); }
 .table td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--rule); vertical-align: middle; }
 .table tbody tr { transition: background var(--t-fast) var(--ease); }
 .table tbody tr:hover { background: var(--accent-soft); }
@@ -469,7 +471,7 @@ textarea { resize: vertical; min-height: 7rem; }
     .table thead { display: none; }
     .table tr { display: block; padding: 0.75rem 0; border-bottom: 1px solid var(--ink); }
     .table td { display: flex; justify-content: space-between; gap: 1rem; padding: 0.35rem 1rem; border: 0; }
-    .table td::before { content: attr(data-label); font: 500 0.7rem var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .table td::before { content: attr(data-label); font: 600 0.85rem/1.4 var(--font-body); color: var(--muted); }
     .table .actions { justify-content: flex-start; }
 }
 
@@ -479,7 +481,7 @@ textarea { resize: vertical; min-height: 7rem; }
 .stat-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
 .stat { padding: 1rem 0; border-top: 3px solid var(--ink); }
 .stat-value { display: block; font: 900 2.6rem/1 var(--font-display); }
-.stat-label { font: 500 0.72rem var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.stat-label { font: 600 0.85rem/1.4 var(--font-body); color: var(--muted); }
 .timeline { margin: 0; padding: 0 0 0 1.5rem; list-style: none; border-left: 2px solid var(--ink); }
 .timeline > li { position: relative; padding: 0 0 1.25rem; }
 .timeline > li::before { content: ""; position: absolute; left: calc(-1.5rem - 6px); top: 0.4rem; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); border: 2px solid var(--paper); }
@@ -492,7 +494,7 @@ textarea { resize: vertical; min-height: 7rem; }
 .footer-headline p { margin: 0; font: italic 700 clamp(1.6rem, 4vw, 2.8rem)/1.1 var(--font-display); color: var(--paper); }
 .footer-headline em { color: var(--accent); }
 .footer-grid { display: grid; gap: 2rem; grid-template-columns: 1fr; padding-top: 2rem; padding-bottom: 2rem; }
-.footer-grid h2 { margin-bottom: 0.75rem; font: 500 0.72rem var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
+.footer-grid h2 { margin-bottom: 0.75rem; font: 600 0.85rem/1.4 var(--font-body); color: rgba(255, 255, 255, 0.6); }
 .footer-grid ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.35rem; }
 .footer-grid p { margin: 0 0 0.5rem; color: rgba(255, 255, 255, 0.8); }
 .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; padding-top: 1rem; padding-bottom: 1.25rem; border-top: 1px solid rgba(255, 255, 255, 0.18); color: rgba(255, 255, 255, 0.6); }
@@ -548,23 +550,18 @@ textarea { resize: vertical; min-height: 7rem; }
 
 /* ---------- Първа страница за гости ---------- */
 .front { display: grid; gap: 2.5rem; grid-template-columns: 1fr; padding-bottom: 2.5rem; }
-.headline { margin-bottom: 1.5rem; font-size: clamp(2.6rem, 7.5vw, 5.6rem); font-weight: 800; line-height: 0.98; letter-spacing: -0.035em; }
+.headline { margin-bottom: 1.5rem; font-size: clamp(2.6rem, 6.2vw, 5.2rem); font-weight: 800; line-height: 0.98; letter-spacing: -0.035em; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
-.front-side { display: flex; flex-direction: column; align-items: center; gap: 2rem; }
-.front-index { width: 100%; padding: 1.25rem 1.5rem; border: 1px solid var(--ink); background: var(--sheet); box-shadow: var(--shadow-hard); }
-.front-index h2 { margin-bottom: 0.75rem; font: 500 0.72rem var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-.front-index ol { margin: 0; padding: 0; list-style: none; }
-.front-index li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-top: 1px dotted var(--rule); font-family: var(--font-display); font-size: 1.15rem; }
-.front-index li:first-child { border-top: 0; }
-.front-index li a { text-decoration: none; }
-.front-index li a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
-.front-index li span { font: 500 0.75rem var(--font-mono); color: var(--accent); }
+.front-side { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+.front-side[hidden] { display: none; }
 
-/* Кръгъл печат с текст по окръжността. */
-.stamp { position: relative; width: 11rem; height: 11rem; color: var(--accent); }
-.stamp svg { width: 100%; height: 100%; overflow: visible; }
-.stamp text { fill: currentColor; font: 600 15px var(--font-mono); letter-spacing: 0.28em; }
-.stamp-core { position: absolute; inset: 0; display: grid; place-items: center; margin: auto; width: 5.25rem; height: 5.25rem; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font: italic 900 2.8rem var(--font-display); transform: rotate(-8deg); }
+/* Вестникът: canvas с 3D лист (landing.js). Цветът на текста е цветът на твърдата сянка. */
+.paper { position: relative; width: min(100%, 40rem, 74vh); margin: -1rem 0; aspect-ratio: 0.86; color: var(--ink); }
+.paper canvas { display: block; width: 100%; height: 100%; }
+.paper.is-flat canvas { position: absolute; inset: 0; width: 72%; height: auto; margin: auto; transform: rotate(-2deg); box-shadow: 8px 8px 0 var(--rule); }
+.paper-name { width: min(100%, 24rem); margin-top: 1.75rem; }
+.paper-name label { display: block; margin-bottom: 0.35rem; font-weight: 700; }
+.paper-name small { display: block; margin-top: 0.35rem; color: var(--muted); }
 
 /* Бягаща лента с ключови думи. */
 .ticker { position: relative; margin: 0 calc(50% - 50vw) 3.5rem; padding: 0.85rem 0; overflow: hidden; background: var(--ink); color: var(--paper); border-top: 3px double var(--paper); border-bottom: 3px double var(--paper); }
@@ -612,7 +609,20 @@ textarea { resize: vertical; min-height: 7rem; }
 .pullquote blockquote { margin: 0; }
 .pullquote blockquote p { margin-bottom: 0.75rem; font: italic 700 clamp(1.7rem, 4vw, 3rem)/1.12 var(--font-display); letter-spacing: -0.02em; }
 .pullquote blockquote p::before { content: "“"; display: block; height: 0.55em; font-size: 2.2em; line-height: 1; color: var(--accent); }
-.pullquote footer { font: 500 0.75rem var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.deadline-demo { width: 100%; max-width: 26rem; }
+.deadline-score { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.6rem; margin: 0 0 0.75rem; }
+.deadline-points { font: 900 5.5rem/0.9 var(--font-display); font-variant-numeric: lining-nums; transition: color var(--t-fast) var(--ease); }
+.deadline-mark { padding: 0.2rem 0.6rem; border: 2px solid currentColor; color: var(--success); font-weight: 700; transform: rotate(-4deg); transition: color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease); }
+.deadline-demo.is-late :is(.deadline-points, .deadline-mark) { color: var(--accent); }
+.deadline-demo.is-late .deadline-mark { transform: rotate(5deg) scale(1.08); }
+.deadline-demo label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; font-weight: 700; }
+.deadline-when { color: var(--muted); font-weight: 600; }
+/* Плъзгачът: средата на линията е крайният срок. */
+.deadline-demo input { appearance: none; width: 100%; height: 2.75rem; margin: 0; background: linear-gradient(var(--ink), var(--ink)) center / 2px 1.25rem no-repeat, linear-gradient(90deg, var(--success) 50%, var(--accent) 50%) center / 100% 4px no-repeat; box-shadow: none; cursor: grab; }
+.deadline-demo input:active { cursor: grabbing; }
+.deadline-demo input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.deadline-demo input::-webkit-slider-thumb { appearance: none; width: 1.75rem; height: 1.75rem; border: 2px solid var(--ink); border-radius: 50%; background: var(--sheet); box-shadow: 2px 2px 0 var(--ink); }
+.deadline-demo input::-moz-range-thumb { width: 1.5rem; height: 1.5rem; border: 2px solid var(--ink); border-radius: 50%; background: var(--sheet); box-shadow: 2px 2px 0 var(--ink); }
 
 /* ---------- Табло след вход ---------- */
 .dash-head { position: relative; margin-bottom: 2rem; padding-bottom: 1.5rem; }
@@ -631,7 +641,7 @@ textarea { resize: vertical; min-height: 7rem; }
 .action-more { margin-top: auto; font: 700 0.85rem var(--font-body); color: var(--accent); }
 .profile-card { display: flex; align-items: center; gap: 1rem; }
 .profile-card h2 { margin: 0; font-size: 1.35rem; }
-.profile-card .role { font: 500 0.72rem var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.profile-card .role { font: 600 0.85rem/1.4 var(--font-body); color: var(--accent); }
 .tip-card h2 { font-size: 1.2rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--ink); }
 .tip-card ul { margin: 0; padding: 0; list-style: none; }
 .tip-card li { padding: 0.6rem 0; border-bottom: 1px dotted var(--rule); font-size: 0.95rem; }
@@ -644,7 +654,7 @@ textarea { resize: vertical; min-height: 7rem; }
 .auth-quote { margin: 1rem 0 2rem; font: italic 700 clamp(1.8rem, 3vw, 2.5rem)/1.12 var(--font-display); }
 .auth-facts { margin: 0; padding: 0; list-style: none; }
 .auth-facts li { display: flex; gap: 1rem; padding: 0.75rem 0; border-top: 1px solid rgba(255, 255, 255, 0.2); }
-.auth-facts span { font: 500 0.75rem var(--font-mono); color: var(--accent); padding-top: 0.2rem; }
+.auth-facts span { font: 600 0.85rem/1.4 var(--font-body); color: var(--accent); padding-top: 0.2rem; }
 :root[data-contrast="high"] .auth-aside { background: var(--paper); color: var(--ink); border: 3px solid var(--ink); }
 .auth-column { display: flex; flex-direction: column; gap: 1.25rem; }
 .auth-card { max-width: none; padding: 2rem; border-color: var(--ink); box-shadow: var(--shadow-hard); }
@@ -654,7 +664,7 @@ textarea { resize: vertical; min-height: 7rem; }
 .demo-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
 /* ---------- Обяви ---------- */
-.result-count { margin: -0.75rem 0 1rem; font: 500 0.72rem var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.result-count { margin: -0.75rem 0 1rem; font: 600 0.85rem/1.4 var(--font-body); color: var(--muted); }
 .position-card { display: flex; flex-direction: column; }
 .position-card .kicker { margin-bottom: 0.5rem; }
 .position-card h2 { font-size: 1.45rem; margin-bottom: 0; }
@@ -688,12 +698,12 @@ textarea { resize: vertical; min-height: 7rem; }
     .error-page { grid-template-columns: auto 1fr; }
 }
 @media (min-width: 960px) {
-    .front { grid-template-columns: 1.65fr 1fr; align-items: center; padding-top: 1rem; }
+    .front { grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: center; padding-bottom: 1.5rem; }
     .steps { grid-template-columns: repeat(4, 1fr); }
     .steps li { padding-right: 1.25rem; border-top: 0; border-left: 1px solid var(--rule); padding-left: 1.25rem; }
     .steps li:first-child { border-left: 0; padding-left: 0; }
     .feature-grid { grid-template-columns: repeat(3, 1fr); }
-    .pullquote { grid-template-columns: 1fr auto; align-items: end; }
+    .pullquote { grid-template-columns: 1.2fr 1fr; align-items: center; gap: 1.5rem 4rem; }
     .dash { grid-template-columns: 2fr 1fr; }
     .auth-layout { grid-template-columns: 1fr 1.1fr; }
     .auth-aside { display: block; }
@@ -725,15 +735,14 @@ textarea { resize: vertical; min-height: 7rem; }
 @keyframes print-rule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 /* Първа страница: линия -> лист -> печат. Линията се изтегля, съдържанието се открива изпод нея
-   (--d е редът), подчертаването и маркерът минават през думите, а печатът пада последен, веднъж. */
+   (--d е редът), подчертаването и маркерът минават през думите, а вестникът се развива от рулото. */
 .front .kicker::before { transform-origin: left; animation: print-rule var(--t-slow) var(--ease-press) 0.1s backwards; }
-.front :is(.headline, .lead, .hero-actions), .front-index { animation: print-sheet var(--t-slow) var(--ease-press) var(--d) backwards; }
+.front :is(.headline, .lead, .hero-actions, .paper-name) { animation: print-sheet var(--t-slow) var(--ease-press) var(--d) backwards; }
 .front .headline { --d: 0.3s; }
 .front .lead { --d: 0.45s; }
-.front .hero-actions, .front-index { --d: 0.6s; }
+.front :is(.hero-actions, .paper-name) { --d: 0.6s; }
 .scribble svg { animation: print-stroke var(--t-slow) var(--ease-press) 1s backwards; }
 .front .marker::before { animation: print-rule var(--t-slow) var(--ease-press) 1.2s backwards; }
-.stamp { animation: stamp-in var(--t-fast) var(--ease-press) 1.8s backwards; }
 @keyframes print-sheet { from { clip-path: inset(-1.5rem -1.5rem calc(100% + 2px)); } to { clip-path: inset(-1.5rem); } }
 @keyframes print-stroke { from { clip-path: inset(-100% 100% -100% -5%); } to { clip-path: inset(-100% -5%); } }
 @keyframes stamp-in { from { opacity: 0; transform: rotate(-14deg) scale(1.7); } to { opacity: 1; transform: none; } }
@@ -773,3 +782,7 @@ textarea { resize: vertical; min-height: 7rem; }
 :is(.card-grid, .action-grid, .people-grid, .notif-list, .assignment-list) > * { animation: print-sheet var(--t-slow) var(--ease-press) calc(var(--i, 0) * 60ms + 0.25s) backwards; }
 .deadline-stamp { animation: thump var(--t-fast) var(--ease-press) calc(var(--i, 0) * 60ms + 0.95s) both; }
 @keyframes thump { from { opacity: 0; transform: rotate(-4deg) scale(1.8); } to { opacity: 1; transform: rotate(-4deg) scale(1); } }
+
+/* Тъмни панели: по-светло червено, за да се чете и дребният текст. */
+:root:not([data-contrast="high"]) :is(.auth-aside, .ticker, .action-lead) { --accent: var(--accent-inverse); }
+:root:not([data-contrast="high"]) .site-footer { --accent: #ff6a4d; --accent-ink: #141414; }

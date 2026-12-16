@@ -232,4 +232,18 @@
   <data name="училище" xml:space="preserve"><value>Schule</value></data>
   <data name="— Правилото за сроковете" xml:space="preserve"><value>— Die Fristenregel</value></data>
   <data name="„Най-добрият начин да научиш професия е да я опиташ.“" xml:space="preserve"><value>„Der beste Weg, einen Beruf zu lernen, ist, ihn auszuprobieren.“</value></data>
+  <data name="1 ден преди срока" xml:space="preserve"><value>1 Tag vor der Frist</value></data>
+  <data name="1 ден след срока" xml:space="preserve"><value>1 Tag nach der Frist</value></data>
+  <data name="{0} дни преди срока" xml:space="preserve"><value>{0} Tage vor der Frist</value></data>
+  <data name="{0} дни след срока" xml:space="preserve"><value>{0} Tage nach der Frist</value></data>
+  <data name="{0} започва първия си стаж" xml:space="preserve"><value>{0} beginnt das erste Praktikum</value></data>
+  <data name="В деня на срока" xml:space="preserve"><value>Am Tag der Frist</value></data>
+  <data name="В срок" xml:space="preserve"><value>Pünktlich</value></data>
+  <data name="Името остава само в браузъра ти." xml:space="preserve"><value>Dein Name bleibt in deinem Browser.</value></data>
+  <data name="Кога предаваш?" xml:space="preserve"><value>Wann gibst du ab?</value></data>
+  <data name="Сложи името си на първа страница" xml:space="preserve"><value>Setz deinen Namen auf die Titelseite</value></data>
+  <data name="Със закъснение" xml:space="preserve"><value>Verspätet</value></data>
+  <data name="Твоето име" xml:space="preserve"><value>Dein Name</value></data>
+  <data name="Тук ще пише твоето име" xml:space="preserve"><value>Hier steht bald dein Name</value></data>
+  <data name="от 100 точки" xml:space="preserve"><value>von 100 Punkten</value></data>
 </root>
